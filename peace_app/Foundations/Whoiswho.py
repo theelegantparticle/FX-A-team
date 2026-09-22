@@ -22,7 +22,7 @@ def selector():
         ),
         rx.box(
         rx.vstack(
-        rx.text("Select your role:", align="center", font_size = "30px"),
+        rx.text("Select your role:", align="center", font_size = "30px", color="white"),
         rx.vstack(
         rx.button("Teacher", font_size = "30px",
                   align="center",
@@ -61,7 +61,7 @@ def Teach():
         ),
         rx.box(
         rx.vstack(
-        rx.heading("Welcome Teacher! You can create your classroom here"),
+        rx.text("Welcome Teacher! You can create your classroom here", color="white"),
         rx.input(placeholder="Enter School name",
                  align="center",
                  on_change=TeacherAddClasses.set_schoolname),
@@ -74,26 +74,37 @@ def Teach():
         rx.button("Create Class", on_click=TeacherAddClasses.create_class),
         ),
         background_color="#272727",
-        padding="20px",
+        padding="50px",
         border_radius="30px",
-        height="100%",
-        width="100%",
-        justify="center",
-        align="center",
         ),height="100vh",
-        align="center",
-        justify="center",
-        background_color="#393939"
+        background_color="#393939",
     )
 def Bud():
-    return rx.vstack(
-        rx.heading("Welcome mate! You can enter your join code here to join your classroom."),
+    return rx.center(
+                rx.image(
+        src=rx.asset("auxilarlogo.png"),
+        alt="Logo",
+        position="absolute",
+        top="20px",
+        left="20px",
+        width="100px",
+        height="auto",
+        z_index="1",
+                ),
+        rx.box(
+        rx.vstack(
+        rx.text("Welcome mate! You can enter your join code here to join your classroom.", color="white"),
         rx.input(placeholder="Enter your name", on_change=TeacherAddClasses.set_st_name),       
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
         rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.newname, TeacherAddClasses.st_code)),
         rx.button("See features", on_click=rx.redirect("/studfeats")),
         rx.fragment()
-        )
+        ),background_color="#272727",
+        padding="50px",
+        border_radius="30px",
+    ),height="100vh",
+    background_color="#393939",
+    )
 app=rx.App()
 app.add_page(selector, route="/")
 app.add_page(Teach, route="/teach")

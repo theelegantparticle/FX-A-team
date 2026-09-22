@@ -1,3 +1,4 @@
+.web
 *.db
 __pycache__/
 .states
