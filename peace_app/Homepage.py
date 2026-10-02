@@ -22,7 +22,7 @@ def Bud():
     return rx.vstack(
         rx.heading("Welcome mate! You can enter your class code here to join your classroom."),
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
-        rx.button("Join Class", on_click=TeacherAddClasses.join_class),
+        rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.st_code)),
     )
 app=rx.App()
 app.add_page(selector, route="/")
