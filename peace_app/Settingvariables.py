@@ -19,11 +19,18 @@ class Students(rx.Model, table=True):
 
 
 class TeacherAddClasses(rx.State):
+    classname: str = ""
+    schoolname: str = ""
+    st_code: int = 0
     @rx.event
     def set_schoolname(self, value: str):
         self.schoolname = value
+    @rx.event
     def set_classname(self, value: str):
         self.classname = value
+    @rx.event
+    def set_st_code(self, value: int):
+        self.st_code = value
     def create_class(self):
         new_class = Classes(
             classname=self.classname,
@@ -33,6 +40,7 @@ class TeacherAddClasses(rx.State):
         with rx.session() as session:
             session.add(new_class)
             session.commit()
+
     def join_class(self, st_code: int):
         query=select(Classes).where(Classes.code==st_code)
         with rx.session() as session:
