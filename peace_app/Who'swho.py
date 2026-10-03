@@ -2,7 +2,7 @@ import reflex as rx
 from .Settingvariables import *
 
 
-class HomePageState(rx.State):
+class WhoIsWhoState(rx.State):
     role: str = ""
 
     @rx.event
@@ -14,14 +14,14 @@ def selector():
     return rx.vstack(
         rx.text("Select your role:"),
         rx.hstack(
-            rx.button("Teacher", on_click=HomePageState.select_role("teacher")),
-            rx.button("Student", on_click=HomePageState.select_role("student")),
+            rx.button("Teacher", on_click=WhoIsWhoState.select_role("teacher")),
+            rx.button("Student", on_click=WhoIsWhoState.select_role("student")),
         ),
         rx.cond(
-            HomePageState.role == "teacher",
+            WhoIsWhoState.role == "teacher",
             Teach(),
             rx.cond(
-                HomePageState.role == "student",
+                WhoIsWhoState.role == "student",
                 Bud(),
                 rx.fragment(),
             ),
