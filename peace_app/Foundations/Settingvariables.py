@@ -36,7 +36,9 @@ class TeacherAddClasses(rx.State):
     @rx.event
     def set_st_code(self, value: str):
         self.st_code = value
-
+    @rx.event
+    def set_st_name(self, value:str):
+        self.newname = value
     @rx.event
     def create_class(self):
         classcode=randint(100000, 999999)  
@@ -51,12 +53,11 @@ class TeacherAddClasses(rx.State):
         self.class_created = True
         self.code = classcode
     @rx.event
-    def join_class(self, st_name, st_code: int):
+    def join_class(self, newname, st_code: int):
         query = select(Classes).where(Classes.code == (st_code))
         with rx.session() as session:
             result=session.exec(query).first()
             if result:
-                Classes.newname=st_name
                 new_student=Students(class_id=result.id)
                 session.add(new_student)
                 session.commit()
