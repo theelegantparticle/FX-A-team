@@ -7,3 +7,10 @@ class HomePageState(rx.State):
             rx.button("View deadlines"),
             rx.button("Talk to an AI counsellor"),
             rx.button("Meditate here"))
+    @rx.event
+    def TeachUI():
+        return rx.hstack(
+            rx.button("View complaints"),
+            rx.button("Set deadlines"),
+            rx.button("See student's info"),
+            rx.button("Meditate here"))
