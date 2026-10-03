@@ -21,7 +21,8 @@ class TeacherAddClasses(rx.State):
     st_code: str = ""
     class_created: bool = False
     code: int = 0
-
+    j_classname: str = ""
+    j_schoolname: str = ""
     @rx.event
     def set_schoolname(self, value: str):
         self.schoolname = value
@@ -38,28 +39,27 @@ class TeacherAddClasses(rx.State):
 
     @rx.event
     def create_class(self):
+        classcode=randint(100000, 999999)  
         new_class = Classes(
             classname=self.classname,
             schoolname=self.schoolname,
-            code=randint(100000, 999999)
+            code=classcode
         )
         with rx.session() as session:
             session.add(new_class)
             session.commit()
         self.class_created = True
-        self.code = new_class.code
-
-    def join_class(self, st_code: str):
-        if not st_code.isdecimal():
-            return False
-
-        query = select(Classes).where(Classes.code == int(st_code))
+        self.code = classcode
+    @rx.event
+    def join_class(self, st_code: int):
+        query = select(Classes).where(Classes.code == (st_code))
         with rx.session() as session:
             result=session.exec(query).first()
             if result:
                 new_student=Students(class_id=result.id)
                 session.add(new_student)
                 session.commit()
-                return True
+                self.j_classname = result.classname
+                self.j_schoolname = result.schoolname
             else:
-                return False
+                return
