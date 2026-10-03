@@ -44,6 +44,7 @@ def Teach():
 def Bud():
     return rx.vstack(
         rx.heading("Welcome mate! You can enter your join code here to join your classroom."),
+        rx.imput(placeholder="Enter your name"),        
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
         rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.st_code)),
         rx.text(f"The class you joined is {TeacherAddClasses.j_classname} at {TeacherAddClasses.j_schoolname}"),

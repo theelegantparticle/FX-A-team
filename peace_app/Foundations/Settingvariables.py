@@ -9,6 +9,7 @@ class Classes(SQLModel, table=True):
     classname: str
     schoolname: str
     code: int=Field(default=None, unique=True, index=True)
+    newname: str=""
 
 class Students(SQLModel, table=True):
     stclass: Optional["Classes"] = Relationship(back_populates="students")
@@ -21,8 +22,7 @@ class TeacherAddClasses(rx.State):
     st_code: str = ""
     class_created: bool = False
     code: int = 0
-    j_classname: str = ""
-    j_schoolname: str = ""
+
     @rx.event
     def set_schoolname(self, value: str):
         self.schoolname = value
@@ -51,15 +51,15 @@ class TeacherAddClasses(rx.State):
         self.class_created = True
         self.code = classcode
     @rx.event
-    def join_class(self, st_code: int):
+    def join_class(self, st_name, st_code: int):
         query = select(Classes).where(Classes.code == (st_code))
         with rx.session() as session:
             result=session.exec(query).first()
             if result:
+                Classes.newname=st_name
                 new_student=Students(class_id=result.id)
                 session.add(new_student)
                 session.commit()
-                self.j_classname = result.classname
-                self.j_schoolname = result.schoolname
+                Classes.students.append(newname)
             else:
                 return
