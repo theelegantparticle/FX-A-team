@@ -19,7 +19,7 @@ class Students(SQLModel, table=True):
 class TeacherAddClasses(rx.State):
     classname: str = ""
     schoolname: str = ""
-    st_code: int = ""
+    st_code: int = 0
     class_created: bool = False
     code: int = 0
     newname: str =""
