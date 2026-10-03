@@ -21,7 +21,7 @@ def ViewComplaints():
                 rx.table.cell("Bullying type"),
                 rx.table.cell("Description")
         )
-    )
+    ),
     rx.table.body(
         rx.ta
     )
