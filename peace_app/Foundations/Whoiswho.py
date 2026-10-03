@@ -14,8 +14,8 @@ def selector():
     return rx.vstack(
         rx.text("Select your role:"),
         rx.hstack(
-            rx.button("Teacher", on_click=WhoIsWhoState.select_role("teacher")),
-            rx.button("Student", on_click=WhoIsWhoState.select_role("student")),
+            rx.button("Teacher", on_click=lambda : WhoIsWhoState.select_role("teacher")),
+            rx.button("Student", on_click=lambda : WhoIsWhoState.select_role("student")),
         ),
         rx.cond(
             WhoIsWhoState.role == "teacher",
