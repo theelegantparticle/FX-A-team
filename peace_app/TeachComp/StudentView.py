@@ -1,5 +1,5 @@
 import reflex as rx
-from Foundations.Settingvariables import Students
+from ..Foundations.Settingvariables import Students
 from sqlmodel import select 
 class GetStud(rx.State):
     bud_names:list[str]=[]
