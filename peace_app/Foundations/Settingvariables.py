@@ -58,7 +58,7 @@ class TeacherAddClasses(rx.State):
         with rx.session() as session:
             result=session.exec(query).first()
             if result:
-                new_student=Students(class_id=result.id)
+                new_student=Students(class_id=result.id, studentname=newname)
                 session.add(new_student)
                 session.commit()
             else:

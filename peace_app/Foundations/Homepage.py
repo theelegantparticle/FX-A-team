@@ -1,4 +1,5 @@
 import reflex as rx
+from TeachComp.StudentView import ShowInfo
 class HomePageState(rx.State):
     @rx.event
     def BudUI():
@@ -12,5 +13,5 @@ class HomePageState(rx.State):
         return rx.hstack(
             rx.button("View complaints"),
             rx.button("Set deadlines"),
-            rx.button("See student's info"),
+            rx.button("See student's info", on_click=ShowInfo),
             rx.button("Meditate here"))
