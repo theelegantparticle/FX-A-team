@@ -9,11 +9,11 @@ class Classes(SQLModel, table=True):
     classname: str
     schoolname: str
     code: int=Field(default=None, unique=True, index=True)
-    newname: str=""
 
 class Students(SQLModel, table=True):
     stclass: Optional["Classes"] = Relationship(back_populates="students")
     id : int =Field(default=None, primary_key=True)
+    studentname : List
     class_id: int=Field(foreign_key="classes.id")
 
 class TeacherAddClasses(rx.State):
@@ -22,7 +22,7 @@ class TeacherAddClasses(rx.State):
     st_code: str = ""
     class_created: bool = False
     code: int = 0
-
+    newname: str =""
     @rx.event
     def set_schoolname(self, value: str):
         self.schoolname = value
@@ -61,6 +61,6 @@ class TeacherAddClasses(rx.State):
                 new_student=Students(class_id=result.id)
                 session.add(new_student)
                 session.commit()
-                Classes.students.append(newname)
+                Students.studentname.append(newname)
             else:
                 return

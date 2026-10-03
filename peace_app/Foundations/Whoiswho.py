@@ -46,8 +46,7 @@ def Bud():
         rx.heading("Welcome mate! You can enter your join code here to join your classroom."),
         rx.input(placeholder="Enter your name", on_change=TeacherAddClasses.set_st_name),       
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
-        rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.st_code)),
-        rx.text(f"The class you joined is {TeacherAddClasses.j_classname} at {TeacherAddClasses.j_schoolname}"),
+        rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.newname, TeacherAddClasses.st_code)),
         rx.fragment())
 app=rx.App()
 app.add_page(selector, route="/")
