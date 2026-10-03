@@ -1,11 +1,30 @@
 import reflex as rx
-from Settingvariables import*  
+from .Settingvariables import *
+
+
+class HomePageState(rx.State):
+    role: str = ""
+
+    @rx.event
+    def select_role(self, role: str):
+        self.role = role
+
+
 def selector():
     return rx.vstack(
         rx.text("Select your role:"),
         rx.hstack(
-            rx.button("Teacher", on_click=Teach),
-            rx.button("Student", on_click=Bud),
+            rx.button("Teacher", on_click=HomePageState.select_role("teacher")),
+            rx.button("Student", on_click=HomePageState.select_role("student")),
+        ),
+        rx.cond(
+            HomePageState.role == "teacher",
+            Teach(),
+            rx.cond(
+                HomePageState.role == "student",
+                Bud(),
+                rx.fragment(),
+            ),
         ),
     )
 def Teach():
@@ -16,11 +35,15 @@ def Teach():
         rx.input(placeholder="Enter Class name eg: 11-B", 
                  on_change=TeacherAddClasses.set_classname),
         rx.button("Create Class", on_click=TeacherAddClasses.create_class),
-        rx.text("Class created successfully!")
+        rx.cond(
+            TeacherAddClasses.class_created,
+            rx.text(f"Class created successfully! your join code is: {TeacherAddClasses.code}"),
+            rx.fragment(),
+        ),
     )
 def Bud():
     return rx.vstack(
-        rx.heading("Welcome mate! You can enter your class code here to join your classroom."),
+        rx.heading("Welcome mate! You can enter your join code here to join your classroom."),
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
         rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.st_code)),
     )
