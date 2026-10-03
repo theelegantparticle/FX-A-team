@@ -50,3 +50,4 @@ def Bud():
         rx.fragment())
 app=rx.App()
 app.add_page(selector, route="/")
+app.add_page()

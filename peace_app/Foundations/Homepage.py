@@ -1,5 +1,6 @@
 import reflex as rx
 from ..TeachComp.StudentView import ShowInfo, load_buds
+from .Whoiswho import WhoIsWhoState
 class HomePageState(rx.State):
     @rx.event
     def BudUI():
@@ -17,3 +18,8 @@ class HomePageState(rx.State):
             rx.button("Meditate here"),
             ShowInfo()
         )
+    def SelectUI():
+        rx.cond(WhoIsWhoState.role =="Teacher",
+                TeachUI(),
+                WhoIsWhoState.role=="Student",
+                BudUI())
