@@ -13,7 +13,7 @@ class Classes(SQLModel, table=True):
 class Students(SQLModel, table=True):
     stclass: Optional["Classes"] = Relationship(back_populates="students")
     id : int =Field(default=None, primary_key=True)
-    studentname : List
+    studentname : str
     class_id: int=Field(foreign_key="classes.id")
 
 class TeacherAddClasses(rx.State):
@@ -61,6 +61,5 @@ class TeacherAddClasses(rx.State):
                 new_student=Students(class_id=result.id)
                 session.add(new_student)
                 session.commit()
-                Students.studentname.append(newname)
             else:
                 return
