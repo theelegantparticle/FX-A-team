@@ -1,30 +1,12 @@
 import reflex as rx
 from .Settingvariables import *
 
-
-class WhoIsWhoState(rx.State):
-    role: str = ""
-
-    @rx.event
-    def select_role(self, role: str):
-        self.role = role
-
-
 def selector():
     return rx.vstack(
         rx.text("Select your role:"),
         rx.hstack(
-            rx.button("Teacher", on_click=lambda : WhoIsWhoState.select_role("teacher")),
-            rx.button("Student", on_click=lambda : WhoIsWhoState.select_role("student")),
-        ),
-        rx.cond(
-            WhoIsWhoState.role == "teacher",
-            Teach(),
-            rx.cond(
-                WhoIsWhoState.role == "student",
-                Bud(),
-                rx.fragment(),
-            ),
+            rx.button("Teacher", on_click=rx.redirect("/teach")),
+            rx.button("Student", on_click=rx.redirect("/student")),
         ),
     )
 def Teach():
@@ -50,4 +32,5 @@ def Bud():
         rx.fragment())
 app=rx.App()
 app.add_page(selector, route="/")
-app.add_page()
+app.add_page(Teach, route="/teach")
+app.add_page(Bud, route="/student")
