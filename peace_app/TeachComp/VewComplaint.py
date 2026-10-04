@@ -5,7 +5,14 @@ class ComplaintTable(SQLModel, table=True):
     complaint_type: str
     complaint_description: str
 class Complaint(rx.State):
+    complaint_type: str=""
+    complaint_description: str=""
     complaints:list[dict[str,str]] = []
+    def SetType(self, value):
+        self.complaint_type= value
+    def SetDisc(self, value):
+        self.complaint_description = value
+         
     def GiveComplaints(self, complaint_type: str, complaint_description: str):
         with rx.session() as session:
             new_complaint=ComplaintTable(complaint_type =complaint_type, complaint_description=complaint_description)
@@ -20,7 +27,6 @@ class Complaint(rx.State):
                               }
                               for row in ex
                               ]
-
 def ViewComplaints():
     return(rx.table.root(
         rx.table.header(
