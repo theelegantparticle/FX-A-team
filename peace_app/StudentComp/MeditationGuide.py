@@ -1,3 +1,4 @@
+import asyncio
 import reflex as rx
 
 class Meditation(rx.State):
@@ -6,35 +7,46 @@ class Meditation(rx.State):
     count:int =1
     @rx.event
     def start(self):
-        self.running = True
-    @rx.event
-    def tick(self):
         if self.running:
-            if self.seconds > 0:
-                self.seconds -= 1
-            elif self.count<3 and self.seconds==0:
-                self.seconds=3 
-                self.count+=1
-            else:
-                self.running=False
+            return
+        self.seconds=3
+        self.count=1
+        self.running = True
+        return Meditation.tick
+
+    @rx.event(background=True)
+    async def tick(self):
+        while True:
+            await asyncio.sleep(1)
+            async with self:
+                if not self.running:
+                    return
+                if self.seconds > 1:
+                    self.seconds -= 1
+                elif self.count < 3:
+                    self.count += 1
+                    self.seconds = 3
+                else:
+                    self.seconds = 0
+                    self.running = False
+                    return
+
 def meditation():
-            return(rx.cond (Meditation.count ==1,
-                    rx.vstack(
-                    rx.Heading("Try the 3x3 breathing exercise"),
-                    rx.text("INHALE SLOWLY"),
-                    rx.button("Start", on_click=Meditation.start),
-                    rx.interval(
-                            interval=1000,
-                            on_tick=Meditation.tick
-                            ),
-                        rx.cond(Meditation.count ==2,
-                                rx.vstack(rx.text("HOLD"),rx.text(Meditation.seconds)),
-                                rx.cond(Meditation.count==3,
-                                        rx.vstack(
-                                        rx.text("EXHALE SLOWLY"),
-                                        rx.text(Meditation.seconds)),
-                                            rx.text("MEDITATION OVER"))
-                )
-            )
-        )
+    return rx.vstack(
+        rx.heading("Try the 3x3 breathing exercise"),
+        rx.cond(
+            Meditation.count == 1,
+            rx.text("INHALE SLOWLY"),
+            rx.cond(
+                Meditation.count == 2,
+                rx.text("HOLD"),
+                rx.cond(
+                    Meditation.seconds > 0,
+                    rx.text("EXHALE SLOWLY"),
+                    rx.text("MEDITATION OVER"),
+                ),
+            ),
+        ),
+        rx.text(Meditation.seconds),
+        rx.button("Start", on_click=Meditation.start, disabled=Meditation.running),
     )

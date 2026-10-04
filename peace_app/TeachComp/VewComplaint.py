@@ -15,11 +15,16 @@ class Complaint(rx.State):
     def SetDisc(self, value):
         self.complaint_description = value
     @rx.event
-    def GiveComplaints(self, complaint_type: str, complaint_description: str):
+    def GiveComplaints(self):
         with rx.session() as session:
-            new_complaint=ComplaintTable(complaint_type =complaint_type, complaint_description=complaint_description)
+            new_complaint=ComplaintTable(
+                complaint_type=self.complaint_type,
+                complaint_description=self.complaint_description,
+            )
             session.add(new_complaint)
             session.commit()
+        self.complaint_type = ""
+        self.complaint_description = ""
     @rx.event
     def GetComplaints(self):
         with rx.session() as session:

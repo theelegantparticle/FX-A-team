@@ -1,6 +1,13 @@
 import reflex as rx
 from .Settingvariables import *
-from Homepage import TeachUI, BudUI
+from ..StudentComp.AntiBullying import GiveCompUI
+from .Homepage import TeachUI, BudUI
+from ..TeachComp.DeadlineSet import Deadline, DeadlineUI
+from ..TeachComp.StudentView import GetStud, ShowInfo
+from ..TeachComp.VewComplaint import Complaint, ViewComplaints
+from ..StudentComp.DeadlineView import TableView
+from ..StudentComp.MeditationGuide import meditation
+from ..StudentComp.AIConc import chat
 def selector():
     return rx.vstack(
         rx.text("Select your role:"),
@@ -20,9 +27,8 @@ def Teach():
         rx.cond(
             TeacherAddClasses.class_created,
             rx.text(f"Class created successfully! your join code is: {TeacherAddClasses.code}"),
-            rx.button("See features", on_click=rx.redirect("/teachfeats")),
-            rx.fragment(),
         ),
+        rx.button("See features", on_click=rx.redirect("/teachfeats")),
     )
 def Bud():
     return rx.vstack(
@@ -39,3 +45,18 @@ app.add_page(Teach, route="/teach")
 app.add_page(Bud, route="/student")
 app.add_page(BudUI, route="/studfeats")
 app.add_page(TeachUI, route="/teachfeats")
+app.add_page(GiveCompUI, route ="/studgivecomp")
+app.add_page(chat, route="/studAI")
+app.add_page(meditation, route="/med")
+app.add_page(
+    ViewComplaints,
+    route="/teachseecomp",
+    on_load=Complaint.GetComplaints,
+)
+app.add_page(ShowInfo, route="/teachshowinfo", on_load=GetStud.load_buds)
+app.add_page(DeadlineUI, route="/teachdeadlines")
+app.add_page(
+    TableView,
+    route="/studtabview",
+    on_load=Deadline.SeeDeadline,
+)

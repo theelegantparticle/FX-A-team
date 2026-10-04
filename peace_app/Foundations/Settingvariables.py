@@ -35,7 +35,7 @@ class TeacherAddClasses(rx.State):
 
     @rx.event
     def set_st_code(self, value: str):
-        self.st_code = value
+        self.st_code = int(value)
     @rx.event
     def set_st_name(self, value:str):
         self.newname = value
