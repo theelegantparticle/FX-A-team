@@ -1,7 +1,6 @@
 import reflex as rx
 from ..TeachComp.DeadlineSet import Deadline
 class View(rx.State):
-    @rx.event
     def TableView():
         return(rx.table.root(
             rx.table.header(

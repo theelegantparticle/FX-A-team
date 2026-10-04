@@ -40,5 +40,5 @@ def DeadlineUI():
     rx.input(placeholder="Enter the deadline", on_change= Deadline.d_set),
     rx.input(placeholder="Enter extra information on the deadline", on_change =Deadline.dinfo_set),
     rx.button("publish", on_click=Deadline.GiveDeadline),
-    rx.button("See current deadlines", on_click=View.TableView)
+    rx.button("See current deadlines", on_click=rx.redirect("/studtabview"))
     )  

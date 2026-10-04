@@ -17,12 +17,11 @@ def BudUI():
 def TeachUI():
     return rx.hstack(
         rx.button("View complaints", route=rx.redirect("/teachseecomp")),
-        rx.button("Set deadlines"),
+        rx.button("Set deadlines", route=rx.redirect("/teachdeadlines")),
         rx.button("See student's info", on_click=rx.redirect("/teachshowinfo")),
         rx.button("Meditate here", on_click=rx.redirect("/med")),
    )
 app.add_page(Sendcomp.GiveCompUI, route ="/studgivecomp")
-app.add_page(View.TableView, route="/studtabview")
 app.add_page(chat, route="/studAI")
 app.add_page(Meditation, route="/med")
 app.add_page(ViewComplaints, route="/teachseecomp")
