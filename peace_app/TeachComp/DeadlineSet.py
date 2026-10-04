@@ -1,6 +1,5 @@
 import reflex as rx
 from sqlmodel import select, Field, SQLModel
-from ..StudentComp.DeadlineView import View
 class DeadlinesRegister(SQLModel, table=True):
     id:int = Field(default =None, primary_key=True)
     deadline_date:str
