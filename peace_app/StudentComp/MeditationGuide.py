@@ -28,12 +28,12 @@ def meditation():
                             on_tick=Meditation.tick
                             ),
                         rx.cond(Meditation.count ==2,
-                                rx.text("HOLD"),
-                                rx.text(Meditation.seconds),
+                                rx.vstack(rx.text("HOLD"),rx.text(Meditation.seconds)),
                                 rx.cond(Meditation.count==3,
-                                                    rx.text("EXHALE SLOWLY"),
-                                                    rx.text(Meditation.seconds),
-                                                    rx.text("MEDITATION OVER"))
+                                        rx.vstack(
+                                        rx.text("EXHALE SLOWLY"),
+                                        rx.text(Meditation.seconds)),
+                                            rx.text("MEDITATION OVER"))
                 )
             )
         )
