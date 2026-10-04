@@ -5,26 +5,35 @@ class ComplaintTable(SQLModel, table=True):
     complaint_type: str
     complaint_description: str
 class Complaint(rx.State):
+    complaints:list[dict[str,str]] = []
     def GiveComplaints(self, complaint_type: str, complaint_description: str):
         with rx.session() as session:
             new_complaint=ComplaintTable(complaint_type =complaint_type, complaint_description=complaint_description)
             session.add(new_complaint)
             session.commit()
+    @rx.event
     def GetComplaints(self):
-        result=select(ComplaintTable).all()
-        with rx.session as session:
-            ex=exec(result)
+        with rx.session() as session:
+            ex=session.exec(select(ComplaintTable)).all()
+            self.complaints=[{"type":row.complaint_type,
+                              "disc":row.complaint_description
+                              }
+                              for row in ex
+                              ]
+
 def ViewComplaints():
-    rx.table.root(
+    return(rx.table.root(
         rx.table.header(
             rx.table.row(
                 rx.table.cell("Bullying type"),
                 rx.table.cell("Description")
-        )
-    ),
-    rx.table.body(
-        rx.ta
-    )
-    )
+            ),
+        ),
+        rx.table.body(
+            rx.foreach(Complaint.complaints,
+                       lambda complaint: rx.table.row(
+                           rx.table.cell(complaint["type"]), rx.table.cell(complaint["disc"])
+                       ))
 
-
+        ))
+    )

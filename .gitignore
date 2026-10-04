@@ -1,6 +1,7 @@
 *.db
 __pycache__/
 .states
-.web
+.web/
 assets/external/
 *.py[cod]
+.venv/
