@@ -19,6 +19,7 @@ class Deadline(rx.State):
     @rx.event
     def dinfo_set(self, value):
         self.deadline_info = value
+    @rx.event
     def GiveDeadline(self):
           new_deadline=DeadlinesRegister(deadline_date=self.deadline_date,
                                          deadline=self.deadline,
