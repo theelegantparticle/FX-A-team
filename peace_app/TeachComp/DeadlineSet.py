@@ -1,5 +1,6 @@
 import reflex as rx
 from sqlmodel import select, Field, SQLModel
+from ..StudentComp.DeadlineView import View
 class DeadlinesRegister(SQLModel, table=True):
     id:int = Field(default =None, primary_key=True)
     deadline_date:str
@@ -29,11 +30,16 @@ class Deadline(rx.State):
                 session.commit()
     @rx.event
     def SeeDeadline(self):
-          with rx.session as session:
+          with rx.session() as session:
                ex=session.exec(select(DeadlinesRegister)).all()
                self.deadline_list=[{"date":row.deadline_date,
                                    "deadline":row.deadline,
                                    "info":row.deadline_info}for row in ex]
-    def DeadlineUI(self):
-         rx.text(placeholder="Enter the date of the deadline", on_change=lambda: self.ddate_set)
-               
+def DeadlineUI():
+    return rx.vstack(
+    rx.input(placeholder="Enter the date of the deadline", on_change= Deadline.ddate_set),
+    rx.input(placeholder="Enter the deadline", on_change= Deadline.d_set),
+    rx.input(placeholder="Enter extra information on the deadline", on_change =Deadline.dinfo_set),
+    rx.button("publish", on_click=Deadline.GiveDeadline),
+    rx.button("See current deadlines", on_click=View.TableView)
+    )  
