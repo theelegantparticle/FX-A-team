@@ -1,6 +1,6 @@
 import reflex as rx
 from .Settingvariables import *
-
+from Homepage import TeachUI, BudUI
 def selector():
     return rx.vstack(
         rx.text("Select your role:"),
@@ -20,6 +20,7 @@ def Teach():
         rx.cond(
             TeacherAddClasses.class_created,
             rx.text(f"Class created successfully! your join code is: {TeacherAddClasses.code}"),
+            rx.button("See features", on_click=rx.redirect("/teachfeats")),
             rx.fragment(),
         ),
     )
@@ -29,8 +30,12 @@ def Bud():
         rx.input(placeholder="Enter your name", on_change=TeacherAddClasses.set_st_name),       
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
         rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.newname, TeacherAddClasses.st_code)),
-        rx.fragment())
+        rx.button("See features", on_click=rx.redirect("/studfeats")),
+        rx.fragment()
+        )
 app=rx.App()
 app.add_page(selector, route="/")
 app.add_page(Teach, route="/teach")
 app.add_page(Bud, route="/student")
+app.add_page(BudUI, route="/studfeats")
+app.add_page(TeachUI, route="/teachfeats")
