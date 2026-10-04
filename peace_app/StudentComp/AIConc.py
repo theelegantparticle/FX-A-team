@@ -3,18 +3,13 @@ import asyncio
 import json
 from urllib.error import URLError
 from urllib.request import Request, urlopen
-
 import reflex as rx
-
-
 SYSTEM_PROMPT = (
     "You are a kind wellbeing support chatbot. Listen and offer simple coping "
     "ideas. Be free and try to identify the student's emotions without being too observant looking or judgemental"
     "Do not diagnose or prescribe. If someone is in immediate danger, "
     "tell them to contact emergency services or a trusted person."
 )
-
-
 def ask_ollama(messages):
     data = json.dumps({
         "model": "llama3.2:3b",
