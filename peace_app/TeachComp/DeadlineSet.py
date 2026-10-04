@@ -34,4 +34,6 @@ class Deadline(rx.State):
                self.deadline_list=[{"date":row.deadline_date,
                                    "deadline":row.deadline,
                                    "info":row.deadline_info}for row in ex]
+    def DeadlineUI(self):
+         rx.text(placeholder="Enter the date of the deadline", on_change=lambda: self.ddate_set)
                
