@@ -9,6 +9,6 @@ class Sendcomp(rx.State):
                      on_change=Complaint.SetType),
             rx.input("Description", 
                      on_change=Complaint.SetDisc),
-            rx.button("Submit Compliant",
+            rx.button("Submit Complaint",
                       on_click=lambda: Complaint.GiveComplaints(Complaint.complaint_type, Complaint.complaint_description))
         )
