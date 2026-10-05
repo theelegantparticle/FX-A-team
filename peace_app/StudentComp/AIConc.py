@@ -1,6 +1,4 @@
- 
 import json
-
 import httpx
 import reflex as rx
 SYSTEM_PROMPT = (
@@ -15,24 +13,20 @@ class AIConcState(rx.State):
     error: str = ""
     is_loading: bool = False
     is_buffering: bool = False
-
     @rx.event
     def set_draft(self, value: str):
         self.draft = value
-
     @rx.event(background=True)
     async def send_message(self):
         async with self:
             message = self.draft.strip()
             if message == "" or self.is_loading:
                 return
-
             self.error = ""
             self.is_loading = True
             self.is_buffering = True
             self.chat_log.append(f"You: {message}")
             self.draft = ""
-
             messages = [{"role": "system", "content": SYSTEM_PROMPT}]
             for entry in self.chat_log[-12:]:
                 name, content = entry.split(": ", 1)
@@ -41,7 +35,6 @@ class AIConcState(rx.State):
 
             self.chat_log.append("Support: ")
         yield
-
         try:
             reply_started = False
             async with httpx.AsyncClient(timeout=None) as client:
@@ -81,8 +74,6 @@ class AIConcState(rx.State):
                 self.is_loading = False
                 self.is_buffering = False
             yield
-
-
 def chat():
     return rx.vstack(
         rx.heading("AI Councellor"),
