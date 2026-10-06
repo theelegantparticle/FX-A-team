@@ -1,5 +1,6 @@
 import reflex as rx
 from sqlmodel import select, Field, SQLModel
+from ..Foundations.Settingvariables import Classes,TeacherAddClasses
 class DeadlinesRegister(SQLModel, table=True):
     id:int = Field(default =None, primary_key=True)
     deadline_date:str
@@ -30,7 +31,8 @@ class Deadline(rx.State):
     @rx.event
     def SeeDeadline(self):
           with rx.session() as session:
-               ex=session.exec(select(DeadlinesRegister)).all()
+               test=select(DeadlinesRegister).where(TeacherAddClasses.st_code==Classes.code)
+               ex=session.exec(test).all()
                self.deadline_list=[{"date":row.deadline_date,
                                    "deadline":row.deadline,
                                    "info":row.deadline_info}for row in ex]

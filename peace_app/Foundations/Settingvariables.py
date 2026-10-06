@@ -6,6 +6,7 @@ from random import randint
 class Classes(SQLModel, table=True):
     id : int =Field(default=None, primary_key=True)
     students: List["Students"] = Relationship(back_populates="stclass")
+    teachername:str
     classname: str
     schoolname: str
     code: int=Field(default=None, unique=True, index=True)
@@ -20,6 +21,7 @@ class TeacherAddClasses(rx.State):
     classname: str = ""
     schoolname: str = ""
     st_code: int = 0
+    teachername:str =""
     class_created: bool = False
     code: int = 0
     newname: str =""
@@ -40,8 +42,14 @@ class TeacherAddClasses(rx.State):
     def set_st_name(self, value:str):
         self.newname = value
     @rx.event
+    def set_teach_name(self, value:str):
+        self.teachername = value
+    @rx.event
     def create_class(self):
-        classcode=randint(100000, 999999)  
+        try:
+            classcode=randint(100000, 999999)
+        except:
+            classcode=randint(100000, 999999)
         new_class = Classes(
             classname=self.classname,
             schoolname=self.schoolname,

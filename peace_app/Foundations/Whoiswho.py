@@ -21,6 +21,8 @@ def Teach():
         rx.heading("Welcome Teacher! You can create your classroom here."),
         rx.input(placeholder="Enter School name",
                  on_change=TeacherAddClasses.set_schoolname),
+        rx.input(placeholder="Enter your name...",
+                 on_change=TeacherAddClasses.set_teach_name),
         rx.input(placeholder="Enter Class name eg: 11-B", 
                  on_change=TeacherAddClasses.set_classname),
         rx.button("Create Class", on_click=TeacherAddClasses.create_class),

@@ -1,4 +1,5 @@
 import reflex as rx
+from ..Foundations.Settingvariables import *
 from sqlmodel import select, SQLModel, Field
 class ComplaintTable(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
@@ -28,7 +29,8 @@ class Complaint(rx.State):
     @rx.event
     def GetComplaints(self):
         with rx.session() as session:
-            ex=session.exec(select(ComplaintTable)).all()
+            test=select(ComplaintTable).where(TeacherAddClasses.st_code==Classes.code)
+            ex=session.exec(test).all()
             self.complaints=[{"type":row.complaint_type,
                               "disc":row.complaint_description
                               }
