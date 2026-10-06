@@ -5,6 +5,7 @@ class ComplaintTable(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
     complaint_type: str
     complaint_description: str
+    
 class Complaint(rx.State):
     complaint_type: str=""
     complaint_description: str=""
@@ -29,7 +30,7 @@ class Complaint(rx.State):
     @rx.event
     def GetComplaints(self):
         with rx.session() as session:
-            test=select(ComplaintTable).where(TeacherAddClasses.st_code==Classes.code)
+            test=select(ComplaintTable).where(TeacherAddClasses.st_code==self.code)
             ex=session.exec(test).all()
             self.complaints=[{"type":row.complaint_type,
                               "disc":row.complaint_description

@@ -6,7 +6,6 @@ from random import randint
 class Classes(SQLModel, table=True):
     id : int =Field(default=None, primary_key=True)
     students: List["Students"] = Relationship(back_populates="stclass")
-    teachername:str
     classname: str
     schoolname: str
     code: int=Field(default=None, unique=True, index=True)

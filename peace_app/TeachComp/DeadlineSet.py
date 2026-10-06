@@ -31,7 +31,7 @@ class Deadline(rx.State):
     @rx.event
     def SeeDeadline(self):
           with rx.session() as session:
-               test=select(DeadlinesRegister).where(TeacherAddClasses.st_code==Classes.code)
+               test=select(DeadlinesRegister).where(TeacherAddClasses.st_code==self.code)
                ex=session.exec(test).all()
                self.deadline_list=[{"date":row.deadline_date,
                                    "deadline":row.deadline,
