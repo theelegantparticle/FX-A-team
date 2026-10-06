@@ -30,7 +30,7 @@ class Complaint(rx.State):
     @rx.event
     def GetComplaints(self):
         with rx.session() as session:
-            test=select(ComplaintTable).where(TeacherAddClasses.st_code==self.code)
+            test=select(ComplaintTable)
             ex=session.exec(test).all()
             self.complaints=[{"type":row.complaint_type,
                               "disc":row.complaint_description
