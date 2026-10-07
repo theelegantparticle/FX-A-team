@@ -59,6 +59,7 @@ class TeacherAddClasses(rx.State):
             session.commit()
         self.class_created = True
         self.code = classcode
+        return rx.redirect("/teachfeats")
     @rx.event
     def join_class(self, newname, st_code: int):
         query = select(Classes).where(Classes.code == (st_code))

@@ -10,39 +10,80 @@ from ..StudentComp.MeditationGuide import meditation
 from ..StudentComp.AIConc import chat
 def selector():
     return rx.center(
+        rx.image(
+    src=rx.asset("auxilarlogo.png"),
+    alt="Logo",
+    position="absolute",
+    top="20px",
+    left="20px",
+    width="100px",
+    height="auto",
+    z_index="1",
+        ),
         rx.box(
         rx.vstack(
-        rx.text("Select your role:", font_size = "30px"),
+        rx.text("Select your role:", align="center", font_size = "30px"),
+        rx.vstack(
         rx.button("Teacher", font_size = "30px",
-                    cursor="pointer",
-                    on_click=rx.redirect("/teach")),
+                  align="center",
+                 padding="20px",
+                 cursor="pointer",
+                 on_click=rx.redirect("/teach")),
         rx.button("Student", font_size = "30px",
-                    background_color="black",
+                    align="center",
                     padding="20px",
                     cursor="pointer",
                     on_click=rx.redirect("/student")),
-    ),
-height="100h",
-display="flex",
-justify="center",
-background_color="#8f808c",
-        )
+        ),height="100%",
+        width="100%",
+        align="center",
+        justify="center",
+    ),width="30%",
+    height="40%",
+    background_color="#272727",
+    border_radius="30px",
+        ),height="100vh",
+        align="center",
+        justify="center",
+            background_color="#393939",
             )
 def Teach():
-    return rx.vstack(
-        rx.heading("Welcome Teacher! You can create your classroom here."),
+    return rx.center(
+        rx.image(
+        src=rx.asset("auxilarlogo.png"),
+        alt="Logo",
+        position="absolute",
+        top="20px",
+        left="20px",
+        width="100px",
+        height="auto",
+        z_index="1",
+        ),
+        rx.box(
+        rx.vstack(
+        rx.heading("Welcome Teacher! You can create your classroom here"),
         rx.input(placeholder="Enter School name",
+                 align="center",
                  on_change=TeacherAddClasses.set_schoolname),
         rx.input(placeholder="Enter your name...",
+                 align="center",
                  on_change=TeacherAddClasses.set_teach_name),
         rx.input(placeholder="Enter Class name eg: 11-B", 
+                 align="center",
                  on_change=TeacherAddClasses.set_classname),
         rx.button("Create Class", on_click=TeacherAddClasses.create_class),
-        rx.cond(
-            TeacherAddClasses.class_created,
-            rx.text(f"Class created successfully! your join code is: {TeacherAddClasses.code}"),
         ),
-        rx.button("See features", on_click=rx.redirect("/teachfeats")),
+        background_color="#272727",
+        padding="20px",
+        border_radius="30px",
+        height="100%",
+        width="100%",
+        justify="center",
+        align="center",
+        ),height="100vh",
+        align="center",
+        justify="center",
+        background_color="#393939"
     )
 def Bud():
     return rx.vstack(
