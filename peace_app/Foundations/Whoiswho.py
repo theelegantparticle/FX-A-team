@@ -9,13 +9,25 @@ from ..StudentComp.DeadlineView import TableView
 from ..StudentComp.MeditationGuide import meditation
 from ..StudentComp.AIConc import chat
 def selector():
-    return rx.vstack(
-        rx.text("Select your role:"),
-        rx.hstack(
-            rx.button("Teacher", on_click=rx.redirect("/teach")),
-            rx.button("Student", on_click=rx.redirect("/student")),
-        ),
-    )
+    return rx.center(
+        rx.box(
+        rx.vstack(
+        rx.text("Select your role:", font_size = "30px"),
+        rx.button("Teacher", font_size = "30px",
+                    cursor="pointer",
+                    on_click=rx.redirect("/teach")),
+        rx.button("Student", font_size = "30px",
+                    background_color="black",
+                    padding="20px",
+                    cursor="pointer",
+                    on_click=rx.redirect("/student")),
+    ),
+height="100h",
+display="flex",
+justify="center",
+background_color="#8f808c",
+        )
+            )
 def Teach():
     return rx.vstack(
         rx.heading("Welcome Teacher! You can create your classroom here."),
