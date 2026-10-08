@@ -31,7 +31,7 @@ def Budsidebar() -> rx.Component:
     sidebar_item("Home Page", "home.png", "/studhome"),
     sidebar_item("File a complaint", "bully.png", "/studgivecomp"),
     sidebar_item("View deadlines", "deadlines.png", "/studtabview"),
-    sidebar_item("Meditate", "meditation.png", "/med"),
+    sidebar_item("Meditate", "meditation.png", "/studmed"),
     sidebar_item("AI counsellor", "AI.png","/studAI"),
     spacing="1",
     width="16em",
@@ -52,7 +52,7 @@ def Teachsidebar():
         sidebar_item("Home Page", "home.png", "/teachhome"),
         sidebar_item("View complaints", "bully.png", "/teachseecomp"),
         sidebar_item("Set deadlines", "deadlines.png", "/teachdeadlines"),
-        sidebar_item("Meditate", "meditation.png", "/med"),
+        sidebar_item("Meditate", "meditation.png", "/teachmed"),
         spacing="1",
         width="16em",
              ),
@@ -62,4 +62,3 @@ def Teachsidebar():
         height="100vh",
         z_index="5",
         )
-

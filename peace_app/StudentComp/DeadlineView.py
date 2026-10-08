@@ -1,7 +1,11 @@
 import reflex as rx
 from ..TeachComp.DeadlineSet import Deadline
+from ..Foundations.Homepage import Budsidebar
 def TableView():
-        return(rx.table.root(
+    return rx.box(
+        Budsidebar(),
+        rx.box(
+            rx.table.root(
             rx.table.header(
                 rx.table.row(
                     rx.table.cell("date"),
@@ -19,4 +23,12 @@ def TableView():
 
             ))
 
-        ))
+            ),
+            margin_left="16em",
+            width="calc(100% - 16em)",
+            min_height="100vh",
+            padding="2em",
+        ),
+        width="100%",
+        min_height="100vh",
+    )

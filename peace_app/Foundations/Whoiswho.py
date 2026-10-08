@@ -3,11 +3,11 @@ from .Settingvariables import *
 from ..StudentComp.AntiBullying import GiveCompUI
 from ..StudentComp.StudHome import BudUI
 from ..TeachComp.TeachHome import TeachUI
-from ..TeachComp.DeadlineSet import Deadline, DeadlineUI
+from ..TeachComp.DeadlineSet import Deadline, DeadlineUI, TeachTableView
 from ..TeachComp.StudentView import GetStud, ShowInfo
 from ..TeachComp.VewComplaint import Complaint, ViewComplaints
 from ..StudentComp.DeadlineView import TableView
-from ..StudentComp.MeditationGuide import meditation
+from ..StudentComp.MeditationGuide import meditation, teacher_meditation
 from ..StudentComp.AIConc import chat
 def selector():
     return rx.center(
@@ -129,6 +129,8 @@ app.add_page(TeachUI, route="/teachhome")
 app.add_page(GiveCompUI, route ="/studgivecomp")
 app.add_page(chat, route="/studAI")
 app.add_page(meditation, route="/med")
+app.add_page(meditation, route="/studmed")
+app.add_page(teacher_meditation, route="/teachmed")
 app.add_page(
     ViewComplaints,
     route="/teachseecomp",
@@ -141,3 +143,4 @@ app.add_page(
     route="/studtabview",
     on_load=Deadline.SeeDeadline,
 )
+app.add_page(TeachTableView, route="/teachseetab")

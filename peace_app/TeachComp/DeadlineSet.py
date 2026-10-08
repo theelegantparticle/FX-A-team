@@ -44,7 +44,39 @@ def DeadlineUI():
     rx.input(placeholder="Enter the deadline", on_change= Deadline.d_set),
     rx.input(placeholder="Enter extra information on the deadline", on_change =Deadline.dinfo_set),
     rx.button("publish", on_click=Deadline.GiveDeadline),
-    rx.button("See current deadlines", on_click=rx.redirect("/studtabview"),),
+    rx.button("See current deadlines", on_click=rx.redirect("/teachseetab"),),
+            margin_left="16em",
+            width="calc(100% - 16em)",
+            min_height="100vh",
+            padding="2em",
+        ),
+        width="100%",
+        min_height="100vh",
+    )
+def TeachTableView():
+    return rx.box(
+        Teachsidebar(),
+        rx.box(
+            rx.table.root(
+            rx.table.header(
+                rx.table.row(
+                    rx.table.cell("date"),
+                    rx.table.cell("deadline"),
+                    rx.table.cell("additional information")
+                )
+            ),
+            rx.table.body(rx.foreach(
+                Deadline.deadline_list,
+                lambda dln:rx.table.row(
+                    rx.table.cell(dln["date"]),
+                    rx.table.cell(dln["deadline"]),
+                    rx.table.cell(dln["info"])
+                )
+
+            ))
+
+            ),
+            rx.button("remove deadline"),
             margin_left="16em",
             width="calc(100% - 16em)",
             min_height="100vh",

@@ -1,6 +1,8 @@
 import json
 import httpx
 import reflex as rx
+from ..Foundations.Homepage import Budsidebar
+
 SYSTEM_PROMPT = (
     '''You are a kind wellbeing support chatbot. Listen and offer simple coping
     ideas. Be free and try to identify the student's emotions without being too observant looking or judgemental
@@ -75,34 +77,43 @@ class AIConcState(rx.State):
                 self.is_buffering = False
             yield
 def chat():
-    return rx.vstack(
-        rx.heading("AI Councellor"),
-        rx.text("I offer mental support. Feel free to share your struggles."),
-        rx.box(
-            rx.foreach(AIConcState.chat_log, lambda line: rx.text(line)),
+    return rx.box(
+        Budsidebar(),
+        rx.vstack(
+            rx.heading("AI Councellor"),
+            rx.text("I offer mental support. Feel free to share your struggles."),
+            rx.box(
+                rx.foreach(AIConcState.chat_log, lambda line: rx.text(line)),
+                rx.cond(
+                    AIConcState.is_buffering,
+                    rx.text("Thinking..."),
+                    rx.fragment(),
+                ),
+                width="100%",
+                max_height="20em",
+                overflow_y="auto",
+                padding="1em",
+                border="1px solid gray",
+            ),
             rx.cond(
-                AIConcState.is_buffering,
-                rx.text("Thinking..."),
+                AIConcState.error != "",
+                rx.text(AIConcState.error, color="red"),
                 rx.fragment(),
             ),
-            width="100%",
-            max_height="20em",
-            overflow_y="auto",
-            padding="1em",
-            border="1px solid gray",
+            rx.input(
+                placeholder="What's on your mind mate?",
+                value=AIConcState.draft,
+                on_change=AIConcState.set_draft,
+            ),
+            rx.button(
+                rx.cond(AIConcState.is_loading, "Generating...", "Send"),
+                on_click=AIConcState.send_message,
+            ),
+            margin_left="16em",
+            width="calc(100% - 16em)",
+            min_height="100vh",
+            padding="2em",
         ),
-        rx.cond(
-            AIConcState.error != "",
-            rx.text(AIConcState.error, color="red"),
-            rx.fragment(),
-        ),
-        rx.input(
-            placeholder="What's on your mind mate?",
-            value=AIConcState.draft,
-            on_change=AIConcState.set_draft,
-        ),
-        rx.button(
-            rx.cond(AIConcState.is_loading, "Generating...", "Send"),
-            on_click=AIConcState.send_message,
-        ),
+        width="100%",
+        min_height="100vh",
     )
