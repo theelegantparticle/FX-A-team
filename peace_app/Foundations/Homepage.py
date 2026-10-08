@@ -5,12 +5,29 @@ from ..StudentComp.MeditationGuide import meditation
 from ..StudentComp.AIConc import chat
 from ..TeachComp.VewComplaint import ViewComplaints
 def BudUI():
-    return rx.vstack(
-        rx.button("File a complaint", on_click=rx.redirect("/studgivecomp")),
-        rx.button("View deadlines", on_click=rx.redirect("/studtabview")),
-        rx.button("Talk to an AI counsellor", on_click=rx.redirect("/studAI")),
-        rx.button("Meditate here", on_click=rx.redirect("/med")
-                  )
+    return rx.box(
+        rx.box(
+        rx.vstack(
+                rx.hstack(
+                    rx.image(src=rx.asset("auxilarlogo.png"),
+                            width="30px",
+                            height="30px"),
+                    rx.text("Auxilar"),
+        ),
+            rx.button(rx.image(src=rx.asset("bully.png"),
+                            height="30px",
+                            width="30px"),
+                            rx.text("File a complaint"),
+                            background_color="#272727",
+                            on_click=rx.redirect("/studgivecomp")
+                            ),
+            rx.button(rx.text("View deadlines"), on_click=rx.redirect("/studtabview")),
+            rx.button(rx.text("Talk to an AI counsellor"), on_click=rx.redirect("/studAI")),
+            rx.button(rx.text("Meditate here"), on_click=rx.redirect("/med")),
+                ),spacing="5"
+    ),height="100vh",
+    width="100vh",
+    background_color="#272727"
     )
 def TeachUI():
     return rx.vstack(
