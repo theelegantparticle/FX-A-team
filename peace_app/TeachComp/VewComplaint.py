@@ -11,12 +11,18 @@ class Complaint(rx.State):
     complaint_type: str=""
     complaint_description: str=""
     complaints:list[dict[str,str]] = []
+    submitted: bool = False
+
     @rx.event
     def SetType(self, value):
         self.complaint_type= value
+        self.submitted = False
+
     @rx.event
     def SetDisc(self, value):
         self.complaint_description = value
+        self.submitted = False
+
     @rx.event
     def GiveComplaints(self):
         with rx.session() as session:
@@ -28,6 +34,7 @@ class Complaint(rx.State):
             session.commit()
         self.complaint_type = ""
         self.complaint_description = ""
+        self.submitted = True
     @rx.event
     def GetComplaints(self):
         with rx.session() as session:

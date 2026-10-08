@@ -143,4 +143,8 @@ app.add_page(
     route="/studtabview",
     on_load=Deadline.SeeDeadline,
 )
-app.add_page(TeachTableView, route="/teachseetab")
+app.add_page(
+    TeachTableView,
+    route="/teachseetab",
+    on_load=Deadline.SeeDeadline,
+)

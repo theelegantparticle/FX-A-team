@@ -16,8 +16,17 @@ def GiveCompUI():
             on_change=Complaint.SetDisc,
         ),
         rx.button("Submit Complaint",
-            on_click=Complaint.GiveComplaints,
+            on_click=Complaint.GiveComplaints
             ),
+        rx.cond(
+            Complaint.submitted,
+            rx.text(
+                "Your complaint has been submitted! Please relax. Your details are kept confidential",
+                color="green",
+                role="status",
+            ),
+            rx.fragment(),
+        ),
         )
     )
     )
