@@ -7,7 +7,9 @@ from ..TeachComp.VewComplaint import ViewComplaints
 def sidebar_item(text, icon, href):
     return rx.link(
         rx.hstack(
-            rx.image(src=icon),
+            rx.image(src=icon,
+                     width="30px",
+                     height="30px"),
             rx.text(text),
             align="center",
             width="100%",
@@ -32,7 +34,7 @@ def Budsidebar() -> rx.Component:
               rx.text("Auxilar"),
               align="center",
         ),
-    sidebar_item("Home Page", "home.png", "/student"),
+    sidebar_item("Home Page", "home.png", "/studhome"),
     sidebar_item("File a complaint", "bully.png", "/studgivecomp"),
     sidebar_item("View deadlines", "deadlines.png", "/studtabview"),
     sidebar_item("Meditate", "meditation.png", "/med"),
@@ -51,10 +53,10 @@ def Teachsidebar():
              rx.vstack(
             rx.hstack(
                   rx.image(src="auxilarlogo.png"),
-                  rx.text("Auxilar"),
+                  rx.text("Auxilar", font_weight="bold"),
                   align="center",
             ),
-        sidebar_item("Home Page", "home.png", "/teacher"),
+        sidebar_item("Home Page", "home.png", "/teachhome"),
         sidebar_item("View complaints", "bully.png", "/teachseecomp"),
         sidebar_item("Set deadlines", "deadlines.png", "/teachdeadlines"),
         sidebar_item("Meditate", "meditation.png", "/med"),

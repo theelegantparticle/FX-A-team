@@ -1,7 +1,11 @@
 import reflex as rx
 from ..TeachComp.VewComplaint import Complaint
+from ..Foundations.Homepage import Budsidebar
 def GiveCompUI():
-    return rx.vstack(
+    return rx.box(
+        Budsidebar(),
+        rx.center(
+        rx.vstack(
         rx.heading("File a complaint to your Class Teacher"),
         rx.input(
             placeholder="Complaint type",
@@ -13,5 +17,7 @@ def GiveCompUI():
         ),
         rx.button("Submit Complaint",
             on_click=Complaint.GiveComplaints,
-        ),
+            ),
+        )
+    )
     )

@@ -1,12 +1,18 @@
 import reflex as rx
-from ..Foundations.Homepage import Budsidebar
-def BudUI() -> rx.Component:
+from ..Foundations.Homepage import Teachsidebar
+from ..Foundations.Settingvariables import TeacherAddClasses
+def TeachUI() -> rx.Component:
     return rx.box(
-        Budsidebar(),
+        Teachsidebar(),
         rx.center(
             rx.vstack(
                 rx.text("Hello! how do you do?"),
                 rx.text("\"The art of teaching is the art of assisting discovery\" "),
+                rx.cond(
+                    TeacherAddClasses.class_created,
+                    rx.text("Join code:", TeacherAddClasses.code),
+                    rx.fragment(),
+                ),
                 align="center",
                 spacing="4",
             ),

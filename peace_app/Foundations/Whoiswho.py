@@ -1,7 +1,8 @@
 import reflex as rx
 from .Settingvariables import *
 from ..StudentComp.AntiBullying import GiveCompUI
-from .Homepage import TeachUI, BudUI
+from ..StudentComp.StudHome import BudUI
+from ..TeachComp.TeachHome import TeachUI
 from ..TeachComp.DeadlineSet import Deadline, DeadlineUI
 from ..TeachComp.StudentView import GetStud, ShowInfo
 from ..TeachComp.VewComplaint import Complaint, ViewComplaints
@@ -112,7 +113,6 @@ def Bud():
         rx.input(placeholder="Enter your name", on_change=TeacherAddClasses.set_st_name),       
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
         rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.newname, TeacherAddClasses.st_code)),
-        rx.button("See features", on_click=rx.redirect("/studfeats")),
         rx.fragment()
         ),background_color="#272727",
         padding="50px",
@@ -124,8 +124,8 @@ app=rx.App()
 app.add_page(selector, route="/")
 app.add_page(Teach, route="/teach")
 app.add_page(Bud, route="/student")
-app.add_page(BudUI, route="/studfeats")
-app.add_page(TeachUI, route="/teachfeats")
+app.add_page(BudUI, route="/studhome")
+app.add_page(TeachUI, route="/teachhome")
 app.add_page(GiveCompUI, route ="/studgivecomp")
 app.add_page(chat, route="/studAI")
 app.add_page(meditation, route="/med")
