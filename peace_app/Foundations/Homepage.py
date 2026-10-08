@@ -1,9 +1,4 @@
 import reflex as rx
-from ..TeachComp.StudentView import ShowInfo
-from ..TeachComp.DeadlineSet import Deadline, DeadlineUI
-from ..StudentComp.MeditationGuide import meditation
-from ..StudentComp.AIConc import chat
-from ..TeachComp.VewComplaint import ViewComplaints
 def sidebar_item(text, icon, href):
     return rx.link(
         rx.hstack(
@@ -31,7 +26,6 @@ def Budsidebar() -> rx.Component:
          rx.vstack(
         rx.hstack(
               rx.image(src="auxilarlogo.png"),
-              rx.text("Auxilar"),
               align="center",
         ),
     sidebar_item("Home Page", "home.png", "/studhome"),
@@ -53,7 +47,6 @@ def Teachsidebar():
              rx.vstack(
             rx.hstack(
                   rx.image(src="auxilarlogo.png"),
-                  rx.text("Auxilar", font_weight="bold"),
                   align="center",
             ),
         sidebar_item("Home Page", "home.png", "/teachhome"),

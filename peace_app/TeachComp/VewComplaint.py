@@ -1,5 +1,6 @@
 import reflex as rx
 from ..Foundations.Settingvariables import *
+from ..Foundations.Homepage import Teachsidebar
 from sqlmodel import select, SQLModel, Field
 class ComplaintTable(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
@@ -38,7 +39,10 @@ class Complaint(rx.State):
                               for row in ex
                               ]
 def ViewComplaints():
-    return(rx.table.root(
+    return rx.box(
+        Teachsidebar(),
+        rx.box(
+        rx.table.root(
         rx.table.header(
             rx.table.row(
                 rx.table.cell("Bullying type"),
@@ -51,5 +55,10 @@ def ViewComplaints():
                            rx.table.cell(complaint["type"]), rx.table.cell(complaint["disc"])
                        ))
 
-        ))
+        )),margin_left="16em",
+        width="calc(100% - 16em)",
+        padding="2em",
+        ),
+        width="100%",
+        min_height="100vh",
     )

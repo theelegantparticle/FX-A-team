@@ -1,6 +1,6 @@
 import reflex as rx
 from sqlmodel import select, Field, SQLModel
-from ..Foundations.Settingvariables import Classes,TeacherAddClasses
+from ..Foundations.Homepage import Teachsidebar
 class DeadlinesRegister(SQLModel, table=True):
     id:int = Field(default =None, primary_key=True)
     deadline_date:str
@@ -37,10 +37,19 @@ class Deadline(rx.State):
                                    "deadline":row.deadline,
                                    "info":row.deadline_info}for row in ex]
 def DeadlineUI():
-    return rx.vstack(
+    return rx.box(
+         Teachsidebar(),
+         rx.vstack(
     rx.input(placeholder="Enter the date of the deadline", on_change= Deadline.ddate_set),
     rx.input(placeholder="Enter the deadline", on_change= Deadline.d_set),
     rx.input(placeholder="Enter extra information on the deadline", on_change =Deadline.dinfo_set),
     rx.button("publish", on_click=Deadline.GiveDeadline),
-    rx.button("See current deadlines", on_click=rx.redirect("/studtabview"))
-    )  
+    rx.button("See current deadlines", on_click=rx.redirect("/studtabview"),),
+            margin_left="16em",
+            width="calc(100% - 16em)",
+            min_height="100vh",
+            padding="2em",
+        ),
+        width="100%",
+        min_height="100vh",
+    )
