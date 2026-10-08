@@ -11,42 +11,57 @@ from ..StudentComp.AIConc import chat
 def selector():
     return rx.center(
         rx.image(
-    src=rx.asset("auxilarlogo.png"),
-    alt="Logo",
-    position="absolute",
-    top="20px",
-    left="20px",
-    width="100px",
-    height="auto",
-    z_index="1",
+            src=rx.asset("auxilarlogo.png"),
+            alt="Logo",
+            position="absolute",
+            top="20px",
+            left="20px",
+            width="100px",
+            height="auto",
+            z_index="1",
         ),
         rx.box(
-        rx.vstack(
-        rx.text("Select your role:", align="center", font_size = "30px", color="white"),
-        rx.vstack(
-        rx.button("Teacher", font_size = "30px",
-                  align="center",
-                 padding="20px",
-                 cursor="pointer",
-                 on_click=rx.redirect("/teach")),
-        rx.button("Student", font_size = "30px",
+            rx.vstack(
+                rx.text(
+                    "Select your role:",
+                    width="100%",
+                    text_align="center",
+                    font_size="30px",
+                    color="white",
+                ),
+                rx.vstack(
+                    rx.button(
+                        "Teacher",
+                        font_size="30px",
+                        padding="20px",
+                        cursor="pointer",
+                        on_click=rx.redirect("/teach"),
+                    ),
+                    rx.button(
+                        "Student",
+                        font_size="30px",
+                        padding="20px",
+                        cursor="pointer",
+                        on_click=rx.redirect("/student"),
+                    ),
                     align="center",
-                    padding="20px",
-                    cursor="pointer",
-                    on_click=rx.redirect("/student")),
-        ),height="100%",
+                ),
+                width="100%",
+                height="100%",
+                align="center",
+                justify="center",
+            ),
+            width="30%",
+            height="40%",
+            background_color="#272727",
+            border_radius="30px",
+        ),
         width="100%",
+        height="100vh",
         align="center",
         justify="center",
-    ),width="30%",
-    height="40%",
-    background_color="#272727",
-    border_radius="30px",
-        ),height="100vh",
-        align="center",
-        justify="center",
-            background_color="#393939",
-            )
+        background_color="#393939",
+    )
 def Teach():
     return rx.center(
         rx.image(
