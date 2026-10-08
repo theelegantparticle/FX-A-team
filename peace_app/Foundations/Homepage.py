@@ -4,35 +4,67 @@ from ..TeachComp.DeadlineSet import Deadline, DeadlineUI
 from ..StudentComp.MeditationGuide import meditation
 from ..StudentComp.AIConc import chat
 from ..TeachComp.VewComplaint import ViewComplaints
-def BudUI():
-    return rx.box(
-        rx.box(
-        rx.vstack(
-                rx.hstack(
-                    rx.image(src=rx.asset("auxilarlogo.png"),
-                            width="30px",
-                            height="30px"),
-                    rx.text("Auxilar"),
+def sidebar_item(text, icon, href):
+    return rx.link(
+        rx.hstack(
+            rx.image(src=icon),
+            rx.text(text),
+            align="center",
+            width="100%",
+            padding="0.75rem",
+            style={
+                "_hover": {
+                    "bg": "white",
+                    "color": "black",
+                },
+                "border-radius": "0.5em",
+            },
         ),
-            rx.button(rx.image(src=rx.asset("bully.png"),
-                            height="30px",
-                            width="30px"),
-                            rx.text("File a complaint"),
-                            background_color="#272727",
-                            on_click=rx.redirect("/studgivecomp")
-                            ),
-            rx.button(rx.text("View deadlines"), on_click=rx.redirect("/studtabview")),
-            rx.button(rx.text("Talk to an AI counsellor"), on_click=rx.redirect("/studAI")),
-            rx.button(rx.text("Meditate here"), on_click=rx.redirect("/med")),
-                ),spacing="5"
-    ),height="100vh",
-    width="100vh",
-    background_color="#272727"
+        href=href,
+        underline="none",
+        width="100%",
     )
-def TeachUI():
-    return rx.vstack(
-        rx.button("View complaints", on_click=rx.redirect("/teachseecomp")),
-        rx.button("Set deadlines", on_click=rx.redirect("/teachdeadlines")),
-        rx.button("See student's info", on_click=rx.redirect("/teachshowinfo")),
-        rx.button("Meditate here", on_click=rx.redirect("/med")),
-   )
+def Budsidebar() -> rx.Component:
+    return rx.box(
+         rx.vstack(
+        rx.hstack(
+              rx.image(src="auxilarlogo.png"),
+              rx.text("Auxilar"),
+              align="center",
+        ),
+    sidebar_item("Home Page", "home.png", "/student"),
+    sidebar_item("File a complaint", "bully.png", "/studgivecomp"),
+    sidebar_item("View deadlines", "deadlines.png", "/studtabview"),
+    sidebar_item("Meditate", "meditation.png", "/med"),
+    sidebar_item("AI counsellor", "AI.png","/studAI"),
+    spacing="1",
+    width="16em",
+         ),
+    position="fixed",
+    left="0px",
+    top="0px",
+    height="100vh",
+    z_index="5",
+    )
+def Teachsidebar():
+    return rx.box(
+             rx.vstack(
+            rx.hstack(
+                  rx.image(src="auxilarlogo.png"),
+                  rx.text("Auxilar"),
+                  align="center",
+            ),
+        sidebar_item("Home Page", "home.png", "/teacher"),
+        sidebar_item("View complaints", "bully.png", "/teachseecomp"),
+        sidebar_item("Set deadlines", "deadlines.png", "/teachdeadlines"),
+        sidebar_item("Meditate", "meditation.png", "/med"),
+        spacing="1",
+        width="16em",
+             ),
+        position="fixed",
+        left="0px",
+        top="0px",
+        height="100vh",
+        z_index="5",
+        )
+
