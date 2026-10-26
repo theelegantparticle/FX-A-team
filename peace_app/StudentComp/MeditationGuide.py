@@ -1,39 +1,12 @@
-import asyncio
 import reflex as rx
 from ..Foundations.Homepage import Budsidebar, Teachsidebar
 
 class Meditation(rx.State):
-    seconds: int = 3
-    running: bool = False
-    count:int =1
-    has_started: bool = False
+    box_breathing_selected: bool = False
 
     @rx.event
-    def start(self):
-        if self.running:
-            return
-        self.seconds=3
-        self.count=1
-        self.has_started = True
-        self.running = True
-        return Meditation.tick
-
-    @rx.event(background=True)
-    async def tick(self):
-        while True:
-            await asyncio.sleep(1)
-            async with self:
-                if not self.running:
-                    return
-                if self.seconds > 1:
-                    self.seconds -= 1
-                elif self.count < 3:
-                    self.count += 1
-                    self.seconds = 3
-                else:
-                    self.seconds = 0
-                    self.running = False
-                    return
+    def show_box_breathing(self):
+        self.box_breathing_selected = True
 
 def _meditation_page(sidebar: rx.Component) -> rx.Component:
     return rx.box(
@@ -41,37 +14,28 @@ def _meditation_page(sidebar: rx.Component) -> rx.Component:
         rx.center(
             rx.vstack(
                 rx.cond(
-                    Meditation.has_started,
-                    rx.vstack(
-                        rx.heading("Try the 3x3 breathing exercise"),
-                        rx.cond(
-                            Meditation.count == 1,
-                            rx.text("INHALE SLOWLY"),
-                            rx.cond(
-                                Meditation.count == 2,
-                                rx.text("HOLD"),
-                                rx.cond(
-                                    Meditation.seconds > 0,
-                                    rx.text("EXHALE SLOWLY"),
-                                    rx.text("MEDITATION OVER"),
-                                ),
-                            ),
+                    Meditation.box_breathing_selected,
+                    rx.box(
+                        rx.video(
+                            src="/Medd.mp4",
+                            controls=True,
+                            width="100%",
                         ),
-                        rx.text(Meditation.seconds),
-                        align="center",
-                        spacing="4",
+                        width="100%",
+                        max_width="720px",
                     ),
                     rx.fragment(),
                 ),
                 rx.button(
-                    "3x3 Breathing",
-                    on_click=Meditation.start,
-                    disabled=Meditation.running,
+                    "Box Breathing",
+                    on_click=Meditation.show_box_breathing,
                 ),
-                rx.button("Box Breathing"),
-                rx.button("Body Scan"),
-                rx.button("Grounding"),
-                rx.button("Mindful Pause"),
+                rx.button("Body Scan",
+                          cursor="pointer"),
+                rx.button("Grounding",
+                          cursor="pointer"),
+                rx.button("Mindful Pause",
+                          cursor="pointer"),
                 align="center",
                 spacing="4",
             ),

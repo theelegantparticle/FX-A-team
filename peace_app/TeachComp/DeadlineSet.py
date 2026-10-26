@@ -25,7 +25,7 @@ class Deadline(rx.State):
           new_deadline=DeadlinesRegister(deadline_date=self.deadline_date,
                                          deadline=self.deadline,
                                          deadline_info=self.deadline_info)
-          with rx.session() as session:
+          with rx.session() as session: 
                 session.add(new_deadline)
                 session.commit()
     @rx.event

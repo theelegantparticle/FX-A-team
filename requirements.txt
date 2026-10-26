@@ -3,3 +3,4 @@ reflex==0.9.12
 alembic
 sqlalchemy[asyncio]
 sqlmodel
+ollama
