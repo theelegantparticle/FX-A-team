@@ -27,6 +27,11 @@ def GiveCompUI():
             ),
             rx.fragment(),
         ),
+        rx.cond(
+            Complaint.submission_error != "",
+            rx.text(Complaint.submission_error, color="red", role="alert"),
+            rx.fragment(),
+        ),
         )
     )
     )

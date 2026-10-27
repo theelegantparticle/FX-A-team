@@ -16,7 +16,11 @@ class Students(SQLModel, table=True):
     studentname : str
     class_id: int=Field(foreign_key="classes.id")
 
-class TeacherAddClasses(rx.State):
+class UserSession(rx.State):
+    current_class_id: int = 0
+    username: str = ""
+
+class TeacherAddClasses(UserSession):
     classname: str = ""
     schoolname: str = ""
     st_code: int = 0
@@ -57,6 +61,8 @@ class TeacherAddClasses(rx.State):
         with rx.session() as session:
             session.add(new_class)
             session.commit()
+            session.refresh(new_class)
+            self.current_class_id = new_class.id
         self.class_created = True
         self.code = classcode
         return rx.redirect("/teachhome")
@@ -69,6 +75,10 @@ class TeacherAddClasses(rx.State):
                 new_student=Students(class_id=result.id, studentname=newname)
                 session.add(new_student)
                 session.commit()
+                self.current_class_id = result.id
+                self.username = newname
                 return rx.redirect("/studhome")
             else:
+                self.current_class_id = 0
+                self.username = ""
                 return
