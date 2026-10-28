@@ -3,12 +3,12 @@ def sidebar_item(text, icon, href):
     return rx.link(
         rx.hstack(
             rx.image(src=icon,
-                     width="30px",
-                     height="30px"),
+                     width="20px",
+                     height="20px"),
             rx.text(text),
             align="center",
             width="100%",
-            padding="0.75rem",
+            padding="1rem",
             style={
                 "_hover": {
                     "bg": "white",
@@ -21,7 +21,7 @@ def sidebar_item(text, icon, href):
         underline="none",
         width="100%",
     )
-def Budsidebar() -> rx.Component:
+def Budsidebar():
     return rx.box(
          rx.vstack(
         rx.hstack(

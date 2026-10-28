@@ -25,18 +25,15 @@ class TeacherAddClasses(UserSession):
     schoolname: str = ""
     st_code: int = 0
     teachername:str =""
-    class_created: bool = False
     code: int = 0
     newname: str =""
     @rx.event
     def set_schoolname(self, value: str):
         self.schoolname = value
-        self.class_created = False
 
     @rx.event
     def set_classname(self, value: str):
         self.classname = value
-        self.class_created = False
 
     @rx.event
     def set_st_code(self, value: str):
@@ -63,9 +60,19 @@ class TeacherAddClasses(UserSession):
             session.commit()
             session.refresh(new_class)
             self.current_class_id = new_class.id
-        self.class_created = True
         self.code = classcode
         return rx.redirect("/teachhome")
+
+    @rx.event
+    def load_class_code(self):
+        if self.current_class_id > 0:
+            with rx.session() as session:
+                class_code = session.exec(
+                    select(Classes.code).where(Classes.id == self.current_class_id)
+                ).first()
+            if class_code is not None:
+                self.code = class_code
+
     @rx.event
     def join_class(self, newname, st_code: int):
         query = select(Classes).where(Classes.code == (st_code))

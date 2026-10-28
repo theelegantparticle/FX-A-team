@@ -9,7 +9,7 @@ def TeachUI() -> rx.Component:
                 rx.text("Hello! how do you do?"),
                 rx.text("\"The art of teaching is the art of assisting discovery\" "),
                 rx.cond(
-                    TeacherAddClasses.class_created,
+                    TeacherAddClasses.current_class_id > 0,
                     rx.text("Join code:", TeacherAddClasses.code),
                     rx.fragment(),
                 ),
@@ -23,4 +23,3 @@ def TeachUI() -> rx.Component:
         ),width="100%",
         min_height="100vh",
     )
-

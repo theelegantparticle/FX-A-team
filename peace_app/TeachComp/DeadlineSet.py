@@ -16,30 +16,19 @@ class Deadline(UserSession):
     deadline: str =""
     deadline_info:str =""
     deadline_list:list[dict[str, Any]]=[]
-    deadline_error: str = ""
-    class_error: str = ""
 
     @rx.event
     def ddate_set(self, value):
         self.deadline_date = value
-        self.deadline_error = ""
-
     @rx.event
     def d_set(self, value):
         self.deadline = value
-        self.deadline_error = ""
-
     @rx.event
     def dinfo_set(self, value):
         self.deadline_info = value
-        self.deadline_error = ""
 
     @rx.event
     def GiveDeadline(self):
-        if self.current_class_id <= 0:
-            self.deadline_error = "Create a class before publishing a deadline."
-            return
-
         new_deadline=DeadlinesRegister(deadline_date=self.deadline_date,
                                        deadline=self.deadline,
                                        deadline_info=self.deadline_info,
@@ -47,14 +36,9 @@ class Deadline(UserSession):
         with rx.session() as session:
             session.add(new_deadline)
             session.commit()
-        self.deadline_error = ""
 
     @rx.event
     def remove_deadline(self, deadline_id: int):
-        if self.current_class_id <= 0:
-            self.deadline_error = "No class is selected. Create or join a class first."
-            return self.SeeDeadline()
-
         with rx.session() as session:
             record = session.exec(
                 select(DeadlinesRegister).where(
@@ -65,48 +49,40 @@ class Deadline(UserSession):
             if record:
                 session.delete(record)
                 session.commit()
-                self.deadline_error = ""
-            else:
-                self.deadline_error = "That deadline does not belong to the selected class."
         return self.SeeDeadline()
 
     @rx.event
     def SeeDeadline(self):
-          if self.current_class_id <= 0:
-               self.deadline_list = []
-               self.class_error = "No class is selected. Create or join a class first."
-               return
-
           with rx.session() as session:
                test=select(DeadlinesRegister).where(DeadlinesRegister.class_id == self.current_class_id)
                ex=session.exec(test).all()
                self.deadline_list=[{"id":row.id, "date":row.deadline_date,
                                    "deadline":row.deadline,
                                    "info":row.deadline_info}for row in ex]
-          self.class_error = ""
 
 def DeadlineUI():
     return rx.box(
          Teachsidebar(),
-         rx.vstack(
-            rx.input(placeholder="Enter the date of the deadline", on_change= Deadline.ddate_set),
-            rx.input(placeholder="Enter the deadline", on_change= Deadline.d_set),
-            rx.input(placeholder="Enter extra information on the deadline", on_change =Deadline.dinfo_set),
-            rx.button("publish", on_click=Deadline.GiveDeadline),
-            rx.cond(
-                Deadline.deadline_error != "",
-                rx.text(Deadline.deadline_error, role="alert"),
-                rx.fragment(),
+         rx.center(
+            rx.vstack(
+                rx.heading("Enter the upcoming deadlines here!", align="center"),
+                rx.input(placeholder="Enter the date of the deadline", on_change=Deadline.ddate_set),
+                rx.input(placeholder="Enter the deadline", on_change=Deadline.d_set),
+                rx.input(placeholder="Enter extra information on the deadline", on_change=Deadline.dinfo_set),
+                rx.button("publish", on_click=Deadline.GiveDeadline),
+                rx.button("See current deadlines", on_click=rx.redirect("/teachseetab")),
+                width="100%",
+                max_width="42rem",
+                align="stretch",
+                spacing="4",
             ),
-            rx.button("See current deadlines", on_click=rx.redirect("/teachseetab"),),
             margin_left="16em",
             width="calc(100% - 16em)",
             min_height="100vh",
             padding="2em",
         ),
-        width="100%",
-        min_height="100vh",
-    )
+    ),
+
 
 def TeachTableView():
     return rx.box(
@@ -137,16 +113,6 @@ def TeachTableView():
                         )
                     )
                 ))
-            ),
-            rx.cond(
-                Deadline.deadline_error != "",
-                rx.text(Deadline.deadline_error, role="alert"),
-                rx.fragment(),
-            ),
-            rx.cond(
-                Deadline.class_error != "",
-                rx.text(Deadline.class_error, role="alert"),
-                rx.fragment(),
             ),
             margin_left="16em",
             width="calc(100% - 16em)",

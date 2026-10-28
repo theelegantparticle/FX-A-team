@@ -22,12 +22,6 @@ def TableView():
                 )
 
             ))
-
-            ),
-            rx.cond(
-                Deadline.class_error != "",
-                rx.text(Deadline.class_error, role="alert"),
-                rx.fragment(),
             ),
             margin_left="16em",
             width="calc(100% - 16em)",
