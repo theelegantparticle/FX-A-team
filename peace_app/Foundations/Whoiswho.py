@@ -73,7 +73,6 @@ def Teach():
         left="20px",
         width="100px",
         height="auto",
-        z_index="1",
         ),
         rx.box(
         rx.vstack(
@@ -105,7 +104,6 @@ def Bud():
         left="20px",
         width="100px",
         height="auto",
-        z_index="1",
                 ),
         rx.box(
         rx.vstack(

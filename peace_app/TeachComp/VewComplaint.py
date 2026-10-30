@@ -8,7 +8,6 @@ class ComplaintTable(SQLModel, table=True):
     complaint_type: str
     complaint_description: str
     class_id: int = Field(foreign_key="classes.id")
-
 class Complaint(UserSession):
     complaint_type: str=""
     complaint_description: str=""
@@ -18,14 +17,10 @@ class Complaint(UserSession):
     def SetType(self, value):
         self.complaint_type= value
         self.submitted = False
-        self.submission_error = ""
-
     @rx.event
     def SetDisc(self, value):
         self.complaint_description = value
         self.submitted = False
-        self.submission_error = ""
-
     @rx.event
     def GiveComplaints(self):
         with rx.session() as session:
@@ -39,8 +34,6 @@ class Complaint(UserSession):
         self.complaint_type = ""
         self.complaint_description = ""
         self.submitted = True
-        self.submission_error = ""
-
     @rx.event
     def GetComplaints(self):
 
@@ -52,8 +45,6 @@ class Complaint(UserSession):
                               }
                               for row in ex
                               ]
-        self.class_error = ""
-
 def ViewComplaints():
     return rx.box(
         Teachsidebar(),
@@ -71,7 +62,6 @@ def ViewComplaints():
                            rx.table.cell(complaint["type"]), rx.table.cell(complaint["disc"])
                        ))
         )),
-
         margin_left="16em",
         width="calc(100% - 16em)",
         padding="2em",
