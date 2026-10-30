@@ -5,7 +5,8 @@ from ..Foundations.Homepage import Budsidebar
 prompt= '''You are a friendly AI counsellor for students in an app called Auxilar, where students can compalain about their bullies
 anonymously and view deadlies. Listen carefully, respond with empathy, and give simple, smart suggestions without appearing judgemental or confused. 
 Give specific advise and avoid giving generic, common responses such a 'tell a trusted adult' or 'be confident in yourself'. Distinguish between 
-serious bullying or pesturing from day-to-day struggles and venting. Give a long, emphathetic answer but type in paragraphs seperated by lines'''
+serious bullying or pesturing from day-to-day struggles and venting. Give a long, emphathetic answer but type in paragraphs seperated by lines
+start the coversation naturally instead of assuming the student is suffering from problems'''
 
 class AIConcState(rx.State):
     chat_log: list[str] = []
@@ -23,16 +24,19 @@ class AIConcState(rx.State):
             self.is_loading = True
             self.chat_log.append(f"You: {message}")
             self.draft = ""
-            messages = [{"role": "system", "content": prompt}]
-            for entry in self.chat_log[-12:]:
-                name, content = entry.split(": ", 1)
-                role = "user" if name == "You" else "assistant"
-                messages.append({"role": role, "content": content})
+            memory = [{"role": "system", "content": prompt}]
+            for _ in self.chat_log[-8:]:
+                name, content = _.split(": ", 1)
+                if name=="You":
+                    role="user"
+                else:
+                    role="assistant"
+                memory.append({"role": role, "content": content})
             self.chat_log.append("Support: ")
         yield
         async for chunk in await AsyncClient().chat(
             model="llama3.2:1b",
-            messages=messages,
+            messages=memory,
             stream=True,
         ):
             async with self:

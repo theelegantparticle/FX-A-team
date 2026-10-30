@@ -4,7 +4,6 @@ from ..Foundations.Homepage import Budsidebar
 def GiveCompUI():
     return rx.box(
         Budsidebar(),
-        rx.center(
         rx.vstack(
         rx.heading("File a complaint to your Class Teacher"),
         rx.input(
@@ -14,9 +13,10 @@ def GiveCompUI():
         rx.input(
             placeholder="Description",
             on_change=Complaint.SetDisc,
-        ),
+        ), 
         rx.button("Submit Complaint",
-            on_click=Complaint.GiveComplaints
+            on_click=Complaint.GiveComplaints,
+            width="10em",
             ),
         rx.cond(
             Complaint.submitted,
@@ -27,11 +27,11 @@ def GiveCompUI():
             ),
             rx.fragment(),
         ),
-        rx.cond(
-            Complaint.submission_error != "",
-            rx.text(Complaint.submission_error, color="red", role="alert"),
-            rx.fragment(),
+        justify="center",
+        align="stretch",
+        width="100%",
+        padding="2em",
         ),
-        )
-    )
+        margin_left="16em",
+        width="calc(100% - 16em)"
     )

@@ -1,5 +1,4 @@
-
-reflex==0.9.12
+reflex==0.10.1
 alembic
 sqlalchemy[asyncio]
 sqlmodel

@@ -14,9 +14,6 @@ class Complaint(UserSession):
     complaint_description: str=""
     complaints:list[dict[str,str]] = []
     submitted: bool = False
-    submission_error: str = ""
-    class_error: str = ""
-
     @rx.event
     def SetType(self, value):
         self.complaint_type= value
@@ -31,10 +28,6 @@ class Complaint(UserSession):
 
     @rx.event
     def GiveComplaints(self):
-        if self.current_class_id <= 0:
-            self.submission_error = "Join a class before submitting a complaint."
-            return
-
         with rx.session() as session:
             new_complaint=ComplaintTable(
                 complaint_type=self.complaint_type,
@@ -50,10 +43,6 @@ class Complaint(UserSession):
 
     @rx.event
     def GetComplaints(self):
-        if self.current_class_id <= 0:
-            self.complaints = []
-            self.class_error = "No class is selected. Create or join a class first."
-            return
 
         with rx.session() as session:
             test=select(ComplaintTable).where(ComplaintTable.class_id == self.current_class_id)
@@ -82,11 +71,7 @@ def ViewComplaints():
                            rx.table.cell(complaint["type"]), rx.table.cell(complaint["disc"])
                        ))
         )),
-        rx.cond(
-            Complaint.class_error != "",
-            rx.text(Complaint.class_error, role="alert"),
-            rx.fragment(),
-        ),
+
         margin_left="16em",
         width="calc(100% - 16em)",
         padding="2em",

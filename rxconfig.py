@@ -5,8 +5,8 @@ config = rx.Config(
     db_url="sqlite:///reflex.db",
     show_built_with_reflex=False,
     plugins=[
+        rx.plugins.RadixThemesPlugin(),
         rx.plugins.SitemapPlugin(),
         rx.plugins.TailwindV4Plugin(),
-        rx.plugins.RadixThemesPlugin(),
     ]
 )
