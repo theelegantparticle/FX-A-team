@@ -3,6 +3,7 @@ from .Settingvariables import *
 from ..StudentComp.AntiBullying import GiveCompUI
 from ..StudentComp.StudHome import BudUI
 from ..TeachComp.TeachHome import TeachUI
+from ..TeachComp.JoinClass import JoinClassPage
 from ..TeachComp.DeadlineSet import Deadline, DeadlineUI, TeachTableView
 from ..TeachComp.StudentView import GetStud, ShowInfo
 from ..TeachComp.VewComplaint import Complaint, ViewComplaints
@@ -87,6 +88,8 @@ def Teach():
                  align="center",
                  on_change=TeacherAddClasses.set_classname),
         rx.button("Create Class", on_click=TeacherAddClasses.create_class),
+        rx.text("Already created a class?"),
+        rx.button("Join class", on_click=rx.redirect("/joinclass")),
         ),
         background_color="#272727",
         padding="50px",
@@ -134,6 +137,7 @@ app.add_page(
     route="/teachseecomp",
     on_load=Complaint.GetComplaints,
 )
+app.add_page(JoinClassPage, route="/joinclass")
 app.add_page(ShowInfo, route="/teachshowinfo", on_load=GetStud.load_buds)
 app.add_page(DeadlineUI, route="/teachdeadlines")
 app.add_page(

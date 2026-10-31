@@ -74,8 +74,13 @@ class TeacherAddClasses(UserSession):
                 self.code = class_code
 
     @rx.event
-    def join_class(self, newname, st_code: int):
-        query = select(Classes).where(Classes.code == (st_code))
+    def join_class(self, newname: str, st_code: str):
+        try:
+            code_int = int(st_code)
+        except:
+            return
+
+        query = select(Classes).where(Classes.code == code_int)
         with rx.session() as session:
             result=session.exec(query).first()
             if result:

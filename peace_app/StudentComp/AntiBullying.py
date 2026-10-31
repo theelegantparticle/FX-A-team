@@ -16,7 +16,8 @@ def GiveCompUI():
         ), 
         rx.button("Submit Complaint",
             on_click=Complaint.GiveComplaints,
-            width="10em",
+            width="14em",
+            padding="1em",
             ),
         rx.cond(
             Complaint.submitted,
