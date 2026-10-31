@@ -10,7 +10,6 @@ def JoinClassPage() -> rx.Component:
             top="20px",
             left="20px",
             width="100px",
-            height="auto",
         ),
         rx.box(
             rx.vstack(
@@ -20,12 +19,10 @@ def JoinClassPage() -> rx.Component:
                     rx.input(
                         placeholder="Enter class code",
                         on_change=TeacherAddClasses.set_st_code,
-                        width="300px",
                     ),
                     rx.button(
                         "Join Class",
-                        on_click=TeacherAddClasses.join_class(
-                            TeacherAddClasses.newname,
+                        on_click=TeacherAddClasses.teach_join_class(
                             TeacherAddClasses.st_code
                         ),
                     ),

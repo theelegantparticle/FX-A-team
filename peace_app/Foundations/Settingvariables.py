@@ -8,6 +8,7 @@ class Classes(SQLModel, table=True):
     students: List["Students"] = Relationship(back_populates="stclass")
     classname: str
     schoolname: str
+    teachername: str = ""
     code: int=Field(default=None, unique=True, index=True)
 
 class Students(SQLModel, table=True):
@@ -53,6 +54,7 @@ class TeacherAddClasses(UserSession):
         new_class = Classes(
             classname=self.classname,
             schoolname=self.schoolname,
+            teachername=self.teachername,
             code=classcode
         )
         with rx.session() as session:
@@ -72,6 +74,14 @@ class TeacherAddClasses(UserSession):
                 ).first()
             if class_code is not None:
                 self.code = class_code
+        elif self.teachername:
+            with rx.session() as session:
+                latest_class = session.exec(
+                    select(Classes).where(Classes.teachername == self.teachername)
+                ).first()
+                if latest_class:
+                    self.current_class_id = latest_class.id
+                    self.code = latest_class.code
 
     @rx.event
     def join_class(self, newname: str, st_code: str):
@@ -93,4 +103,19 @@ class TeacherAddClasses(UserSession):
             else:
                 self.current_class_id = 0
                 self.username = ""
+                return
+    @rx.event
+    def teach_join_class(self, st_code: str):
+        try:
+            code_int = int(st_code)
+        except:
+            return
+
+        query = select(Classes).where(Classes.code == code_int)
+        with rx.session() as session:
+            result = session.exec(query).first()
+            if result:
+                self.current_class_id = result.id
+                return rx.redirect("/teachhome")
+            else:
                 return
