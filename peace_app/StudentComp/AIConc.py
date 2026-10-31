@@ -1,4 +1,5 @@
 import reflex as rx
+import os
 from ollama import AsyncClient
 from ..Foundations.Homepage import Budsidebar
 
@@ -34,7 +35,8 @@ class AIConcState(rx.State):
                 memory.append({"role": role, "content": content})
             self.chat_log.append("Support: ")
         yield
-        async for chunk in await AsyncClient().chat(
+        comms=AsyncClient(host=os.environ["OLLAMA_HOST"])
+        async for chunk in await comms.chat(
             model="llama3.2:1b",
             messages=memory,
             stream=True,
