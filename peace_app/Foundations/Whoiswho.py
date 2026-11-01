@@ -30,7 +30,7 @@ def selector():
                     width="100%",
                     text_align="center",
                     font_size="30px",
-                    color="white",
+                    color="#D9D3C3",
                 ),
                 rx.vstack(
                     rx.button(
@@ -56,14 +56,14 @@ def selector():
             ),
             width="30%",
             height="40%",
-            background_color="#272727",
+            background_color="#183D35",
             border_radius="30px",
         ),
         width="100%",
         height="100vh",
         align="center",
         justify="center",
-        background_color="#393939",
+        background_color="#D9D3C3",
     )
 def Teach():
     return rx.center(
@@ -78,7 +78,7 @@ def Teach():
         ),
         rx.box(
         rx.vstack(
-        rx.text("Welcome Teacher! You can create your classroom here", color="white"),
+        rx.text("Welcome Teacher! You can create your classroom here", color="#D9D3C3"),
         rx.input(placeholder="Enter School name",
                  align="center",
                  on_change=TeacherAddClasses.set_schoolname),
@@ -89,14 +89,14 @@ def Teach():
                  align="center",
                  on_change=TeacherAddClasses.set_classname),
         rx.button("Create Class", on_click=TeacherAddClasses.create_class),
-        rx.text("Already created a class?"),
+        rx.text("Already created a class?", color="#D9D3C3"),
         rx.button("Join class", on_click=rx.redirect("/joinclass")),
         ),
-        background_color="#272727",
+        background_color="#183D35",
         padding="50px",
         border_radius="30px",
         ),height="100vh",
-        background_color="#393939",
+        background_color="#D9D3C3",
     )
 def Bud():
     return rx.center(
@@ -111,18 +111,48 @@ def Bud():
                 ),
         rx.box(
         rx.vstack(
-        rx.text("Welcome mate! You can enter your join code here to join your classroom.", color="white"),
+        rx.text("Welcome mate! You can enter your join code here to join your classroom.", color="#D9D3C3"),
         rx.input(placeholder="Enter your name", on_change=TeacherAddClasses.set_st_name),       
         rx.input(placeholder="Enter code here...", on_change=TeacherAddClasses.set_st_code),
         rx.button("Join Class", on_click=lambda: TeacherAddClasses.join_class(TeacherAddClasses.newname, TeacherAddClasses.st_code)),
         rx.fragment()
-        ),background_color="#272727",
+        ),background_color="#183D35",
         padding="50px",
         border_radius="30px",
     ),height="100vh",
-    background_color="#393939",
+    background_color="#D9D3C3",
     )
-app=rx.App()
+app=rx.App(style={
+    "body": {
+        "background_color": "#D9D3C3",
+        "color": "#183D35",
+    },
+    rx.text: {
+        "color": "#183D35",
+    },
+    rx.heading: {
+        "color": "#183D35",
+    },
+    rx.button: {
+        "background_color": "#D5DFD0",
+        "color": "#29483F",
+        "_hover": {
+            "background_color": "#C1D0BD",
+        },
+    },
+    rx.input: {
+        "background_color": "#F4F1E8",
+        "color": "#183D35",
+        "border_color": "#183D35",
+    },
+    ".rt-TextFieldRoot .rt-TextFieldInput::placeholder": {
+        "color": "#788078",
+    },
+    rx.table.root: {
+        "background_color": "#F4F1E8",
+        "color": "#183D35",
+    },
+})
 app.app_wraps[(1, "MusicPlayer")] = lambda _: rx.fragment(MusicPlayer())
 app.add_page(selector, route="/")
 app.add_page(Teach, route="/teach")

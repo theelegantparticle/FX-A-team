@@ -70,11 +70,12 @@ class TeacherAddClasses(UserSession):
     def load_class_code(self):
         if self.current_class_id > 0:
             with rx.session() as session:
-                class_code = session.exec(
-                    select(Classes.scode).where(Classes.id == self.current_class_id)
+                class_record = session.exec(
+                    select(Classes).where(Classes.id == self.current_class_id)
                 ).first()
-            if class_code is not None:
-                self.scode = class_code
+            if class_record:
+                self.scode = class_record.scode
+                self.tcode = class_record.tcode
         elif self.teachername:
             with rx.session() as session:
                 latest_class = session.exec(

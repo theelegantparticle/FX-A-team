@@ -5,6 +5,7 @@ def BudUI() -> rx.Component:
         Budsidebar(),
         rx.center(
             rx.vstack(
+                rx.heading("Welcome"),
                 rx.text("Hello! how do you do?"),
                 rx.text("\"No act of kindness, no matter how small, is ever wasted.\" "),
                 align="center",
@@ -13,8 +14,7 @@ def BudUI() -> rx.Component:
             margin_left="16em",
             width="calc(100% - 16em)",
             min_height="100vh",
-            background_color="#393939",
+            background_color="#D9D3C3",
         ),width="100%",
         min_height="100vh",
     )
-

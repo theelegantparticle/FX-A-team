@@ -1,18 +1,21 @@
 import reflex as rx
 def sidebar_item(text, icon, href):
     return rx.link(
-        rx.hstack(
-            rx.image(src=icon,
-                     width="20px",
-                     height="20px"),
-            rx.text(text),
-            align="center",
+        rx.box(
+            rx.hstack(
+                rx.image(src=icon,
+                         width="20px",
+                         height="20px"),
+                rx.text(text, color="inherit"),
+                align="center",
+            ),
             width="100%",
             padding="1rem",
+            color="#D9D3C3",
             style={
                 "_hover": {
-                    "bg": "white",
-                    "color": "black",
+                    "bg": "#D9D3C3",
+                    "color": "#183D35",
                 },
                 "border-radius": "0.5em",
             },
@@ -27,7 +30,7 @@ def MusicPlayer():
     return rx.box(
         rx.text(
             "Listen to some music here to take the edge off 💤",
-            color="grey",
+            color="#D9D3C3",
         ),
         rx.audio(
             src="bg_music.mp3",
@@ -39,7 +42,7 @@ def MusicPlayer():
         right="1rem",
         z_index="10",
         padding="0.75rem",
-        background_color="#272727",
+        background_color="#183D35",
         border_radius="0.5rem",
     )
 
@@ -64,6 +67,7 @@ def Budsidebar():
     top="0px",
     height="100vh",
     z_index="5",
+    background_color="#183D35",
     )
 def Teachsidebar():
     return rx.box(
@@ -84,4 +88,5 @@ def Teachsidebar():
         top="0px",
         height="100vh",
         z_index="5",
+        background_color="#183D35",
         )

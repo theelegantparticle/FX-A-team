@@ -13,8 +13,8 @@ def JoinClassPage() -> rx.Component:
         ),
         rx.box(
             rx.vstack(
-                rx.heading("Join Class", size="7"),
-                rx.text("Enter your details to join the class"),
+                rx.heading("Join Class", size="7", color="#D9D3C3"),
+                rx.text("Enter your details to join the class", color="#D9D3C3"),
                 rx.vstack(
                     rx.input(
                         placeholder="Enter class code",
@@ -28,11 +28,11 @@ def JoinClassPage() -> rx.Component:
                     ),
                 ),
             ),
-            background_color="#272727",
+            background_color="#183D35",
             padding="50px",
             border_radius="30px",
         ),
         width="100%",
         min_height="100vh",
-        background_color="#393939",
+        background_color="#D9D3C3",
     )

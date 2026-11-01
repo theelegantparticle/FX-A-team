@@ -107,7 +107,6 @@ def TeachTableView():
                             rx.button(
                                 "Delete",
                                 on_click=lambda: Deadline.remove_deadline(dln["id"]),
-                                color_scheme="red",
                                 size="1"
                             )
                         )

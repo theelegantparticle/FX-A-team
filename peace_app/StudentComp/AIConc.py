@@ -35,7 +35,7 @@ class AIConcState(rx.State):
                 memory.append({"role": role, "content": content})
             self.chat_log.append("Support: ")
         yield
-        comms=AsyncClient(host=os.environ["OLLAMA_HOST"])
+        comms=AsyncClient()
         async for chunk in await comms.chat(
             model="llama3.2:1b",
             messages=memory,
@@ -57,17 +57,19 @@ def chat():
             rx.box(
                 rx.foreach(
                     AIConcState.chat_log,
-                    lambda line: rx.text(line, white_space="pre-wrap"),
+                    lambda line: rx.text(line, white_space="pre-wrap", color="#D9D3C3"),
                 ),
                 rx.cond(AIConcState.is_loading,
-                    rx.text("Generating..."),
+                    rx.text("Generating...", color="#D9D3C3"),
                     rx.fragment(),
                 ),
                 width="100%",
                 max_height="20em",
                 overflow_y="auto",
                 padding="1em",
-                border="1px solid gray",
+                border="1px solid #183D35",
+                background_color="#183D35",
+                color="#D9D3C3",
             ),
             rx.input(placeholder="What's on your mind mate?",
                 value=AIConcState.draft,
