@@ -21,6 +21,29 @@ def sidebar_item(text, icon, href):
         underline="none",
         width="100%",
     )
+
+
+def MusicPlayer():
+    return rx.box(
+        rx.text(
+            "Listen to some music here to take the edge off 💤",
+            color="grey",
+        ),
+        rx.audio(
+            src="bg_music.mp3",
+            loop=True,
+            width="15em",
+        ),
+        position="fixed",
+        bottom="1rem",
+        right="1rem",
+        z_index="10",
+        padding="0.75rem",
+        background_color="#272727",
+        border_radius="0.5rem",
+    )
+
+
 def Budsidebar():
     return rx.box(
          rx.vstack(

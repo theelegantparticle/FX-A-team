@@ -9,8 +9,8 @@ class Classes(SQLModel, table=True):
     classname: str
     schoolname: str
     teachername: str = ""
-    code: int=Field(default=None, unique=True, index=True)
-
+    scode: int=Field(default=None, unique=True, index=True)
+    tcode: int=Field(default=None, unique=True, index=True)
 class Students(SQLModel, table=True):
     stclass: Optional["Classes"] = Relationship(back_populates="students")
     id : int =Field(default=None, primary_key=True)
@@ -26,7 +26,8 @@ class TeacherAddClasses(UserSession):
     schoolname: str = ""
     st_code: int = 0
     teachername:str =""
-    code: int = 0
+    scode: int = 0
+    tcode: int = 0
     newname: str =""
     @rx.event
     def set_schoolname(self, value: str):
@@ -47,22 +48,22 @@ class TeacherAddClasses(UserSession):
         self.teachername = value
     @rx.event
     def create_class(self):
-        try:
-            classcode=randint(100000, 999999)
-        except:
-            classcode=randint(100000, 999999)
+        classcode=randint(100000, 999999)
+        teachcode=randint(100000, 999999)
         new_class = Classes(
             classname=self.classname,
             schoolname=self.schoolname,
             teachername=self.teachername,
-            code=classcode
+            scode=classcode,
+            tcode=teachcode
         )
         with rx.session() as session:
             session.add(new_class)
             session.commit()
             session.refresh(new_class)
             self.current_class_id = new_class.id
-        self.code = classcode
+        self.scode = classcode
+        self.tcode = teachcode
         return rx.redirect("/teachhome")
 
     @rx.event
@@ -70,10 +71,10 @@ class TeacherAddClasses(UserSession):
         if self.current_class_id > 0:
             with rx.session() as session:
                 class_code = session.exec(
-                    select(Classes.code).where(Classes.id == self.current_class_id)
+                    select(Classes.scode).where(Classes.id == self.current_class_id)
                 ).first()
             if class_code is not None:
-                self.code = class_code
+                self.scode = class_code
         elif self.teachername:
             with rx.session() as session:
                 latest_class = session.exec(
@@ -81,8 +82,8 @@ class TeacherAddClasses(UserSession):
                 ).first()
                 if latest_class:
                     self.current_class_id = latest_class.id
-                    self.code = latest_class.code
-
+                    self.scode = latest_class.scode
+                    self.tcode = latest_class.tcode
     @rx.event
     def join_class(self, newname: str, st_code: str):
         try:
@@ -90,7 +91,7 @@ class TeacherAddClasses(UserSession):
         except:
             return
 
-        query = select(Classes).where(Classes.code == code_int)
+        query = select(Classes).where(Classes.scode == code_int)
         with rx.session() as session:
             result=session.exec(query).first()
             if result:
@@ -111,7 +112,7 @@ class TeacherAddClasses(UserSession):
         except:
             return
 
-        query = select(Classes).where(Classes.code == code_int)
+        query = select(Classes).where(Classes.tcode == code_int)
         with rx.session() as session:
             result = session.exec(query).first()
             if result:

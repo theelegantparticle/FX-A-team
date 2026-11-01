@@ -1,5 +1,6 @@
 import reflex as rx
 from .Settingvariables import *
+from .Homepage import MusicPlayer
 from ..StudentComp.AntiBullying import GiveCompUI
 from ..StudentComp.StudHome import BudUI
 from ..TeachComp.TeachHome import TeachUI
@@ -122,6 +123,7 @@ def Bud():
     background_color="#393939",
     )
 app=rx.App()
+app.app_wraps[(1, "MusicPlayer")] = lambda _: rx.fragment(MusicPlayer())
 app.add_page(selector, route="/")
 app.add_page(Teach, route="/teach")
 app.add_page(Bud, route="/student")

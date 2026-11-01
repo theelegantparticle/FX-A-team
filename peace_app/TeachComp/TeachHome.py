@@ -10,7 +10,8 @@ def TeachUI() -> rx.Component:
                 rx.text("\"The art of teaching is the art of assisting discovery\" "),
                 rx.cond(
                     TeacherAddClasses.current_class_id > 0,
-                    rx.text("Join code:", TeacherAddClasses.code),
+                    rx.text(f"Student join code: {TeacherAddClasses.scode}",
+                            f"Your join code to log back in: {TeacherAddClasses.tcode}"),
                     rx.fragment(),
                 ),
                 align="center",
