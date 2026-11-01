@@ -49,22 +49,31 @@ def ViewComplaints():
     return rx.box(
         Teachsidebar(),
         rx.box(
-        rx.table.root(
-        rx.table.header(
-            rx.table.row(
-                rx.table.cell("Bullying type"),
-                rx.table.cell("Description")
+            rx.table.root(
+                rx.table.header(
+                    rx.table.row(
+                        rx.table.cell("Bullying type", color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
+                        rx.table.cell("Description", color="#183D35", background_color="#F4F1E8", border="1px solid #183D35")
+                    ),
+                ),
+                rx.table.body(
+                    rx.foreach(
+                        Complaint.complaints,
+                        lambda complaint: rx.table.row(
+                            rx.table.cell(complaint["type"], color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
+                            rx.table.cell(complaint["disc"], color="#183D35", background_color="#F4F1E8", border="1px solid #183D35")
+                        )
+                    )
+                ),
+                background_color="#F4F1E8",
+                color="#183D35",
+                border="1px solid #183D35",
+                border_collapse="collapse",
             ),
-        ),
-        rx.table.body(
-            rx.foreach(Complaint.complaints,
-                       lambda complaint: rx.table.row(
-                           rx.table.cell(complaint["type"]), rx.table.cell(complaint["disc"])
-                       ))
-        )),
-        margin_left="16em",
-        width="calc(100% - 16em)",
-        padding="2em",
+            margin_left="16em",
+            width="calc(100% - 16em)",
+            padding="2em",
+            background_color="#D9D3C3",
         ),
         width="100%",
         min_height="100vh",

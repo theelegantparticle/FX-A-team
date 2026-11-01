@@ -91,32 +91,40 @@ def TeachTableView():
             rx.table.root(
                 rx.table.header(
                     rx.table.row(
-                        rx.table.cell("date"),
-                        rx.table.cell("deadline"),
-                        rx.table.cell("additional information"),
-                        rx.table.cell("action")
+                        rx.table.cell("date", color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
+                        rx.table.cell("deadline", color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
+                        rx.table.cell("additional information", color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
+                        rx.table.cell("action", color="#183D35", background_color="#F4F1E8", border="1px solid #183D35")
                     )
                 ),
                 rx.table.body(rx.foreach(
                     Deadline.deadline_list,
                     lambda dln:rx.table.row(
-                        rx.table.cell(dln["date"]),
-                        rx.table.cell(dln["deadline"]),
-                        rx.table.cell(dln["info"]),
+                        rx.table.cell(dln["date"], color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
+                        rx.table.cell(dln["deadline"], color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
+                        rx.table.cell(dln["info"], color="#183D35", background_color="#F4F1E8", border="1px solid #183D35"),
                         rx.table.cell(
                             rx.button(
                                 "Delete",
                                 on_click=lambda: Deadline.remove_deadline(dln["id"]),
                                 size="1"
-                            )
+                            ),
+                            color="#183D35",
+                            background_color="#F4F1E8",
+                            border="1px solid #183D35",
                         )
                     )
-                ))
+                )),
+                background_color="#F4F1E8",
+                color="#183D35",
+                border_collapse="collapse",
+                border="1px solid #183D35",
             ),
             margin_left="16em",
             width="calc(100% - 16em)",
             min_height="100vh",
             padding="2em",
+            background_color="#D9D3C3",
         ),
         width="100%",
         min_height="100vh",

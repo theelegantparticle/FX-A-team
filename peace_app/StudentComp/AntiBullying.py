@@ -5,7 +5,7 @@ def GiveCompUI():
     return rx.box(
         Budsidebar(),
         rx.vstack(
-        rx.heading("File a complaint to your Class Teacher", color="#183D35"),
+        rx.heading("File a complaint to your Class Teacher", color="white"),
         rx.input(
             placeholder="Complaint type",
             on_change=Complaint.SetType,
@@ -23,7 +23,7 @@ def GiveCompUI():
             Complaint.submitted,
             rx.text(
                 "Your complaint has been submitted! Please relax. Your details are kept confidential",
-                color="#183D35",
+                color="green",
                 role="status",
             ),
             rx.fragment(),
