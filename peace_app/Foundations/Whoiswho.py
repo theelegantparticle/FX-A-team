@@ -15,7 +15,6 @@ def selector():
     return rx.center(
         rx.image(
             src=rx.asset("auxilarlogo.png"),
-            alt="Logo",
             position="absolute",
             top="20px",
             left="20px",
