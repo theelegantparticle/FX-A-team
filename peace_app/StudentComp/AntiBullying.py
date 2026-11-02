@@ -24,7 +24,6 @@ def GiveCompUI():
             rx.text(
                 "Your complaint has been submitted! Please relax. Your details are kept confidential",
                 color="green",
-                role="status",
             ),
             rx.fragment(),
         ),
